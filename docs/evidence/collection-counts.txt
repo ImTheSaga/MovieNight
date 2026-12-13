@@ -1,0 +1,14 @@
+gold_als_evaluation: 1
+gold_decade_trends: 247
+gold_genre_stats: 19
+gold_popularity_summary: 16
+gold_popularity_vs_rating: 84432
+gold_tag_by_genre: 285
+gold_tag_frequency: 200
+gold_top10_by_genre: 190
+movies: 87585
+ratings: 32000204
+recommendations: 200948
+tags: 2000049
+users: 200948
+watchlists: 0

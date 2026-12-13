@@ -1,0 +1,9 @@
+Database: movienight_coldstart_20261206_1809
+Users: 200948
+Recommendation documents: 200948
+Users missing recommendation documents: 0
+Recommendations without a matching user: 0
+Lists with fewer than 10 items: 0
+Lists containing popularity fallback: 1
+Popularity fallback item count: 4
+List-size distribution: [{'_id': 10, 'users': 200948}]

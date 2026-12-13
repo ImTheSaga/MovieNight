@@ -1,0 +1,6 @@
+Database: movienight_coldstart_20261206_1809
+Cold-start user has stored recommendation: False
+Cold-start user has rating history: False
+Fallback recommendations returned: 10
+Source label: Popularity fallback
+Score label: Average rating (not an ALS-predicted rating)

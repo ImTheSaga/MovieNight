@@ -1,0 +1,140 @@
+uv : WARNING: Using incubator modules: jdk.incubator.vector
+At line:2 char:55
++ ... 1206_1809'; uv run --env-file .env python spark\run.py s6 --load-mode ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: Using ...ncubator.vector:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+:: loading settings :: url = jar:file:/C:/Users/elhar/OneDrive/Desktop/MovieNight%20-%20Copy/MovieNight%20-%20Copy/.ven
+v/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\elhar\.ivy2.5.2\cache
+The jars for the packages stored in: C:\Users\elhar\.ivy2.5.2\jars
+org.mongodb.spark#mongo-spark-connector_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-3af55154-2a6f-4b75-8ac5-bb7278bc462f;1.0
+	confs: [default]
+	found org.mongodb.spark#mongo-spark-connector_2.13;11.1.0 in central
+	found org.mongodb#mongodb-driver-sync;5.1.4 in central
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+	found org.mongodb#bson;5.1.4 in central
+	found org.mongodb#mongodb-driver-core;5.1.4 in central
+	found org.mongodb#bson-record-codec;5.1.4 in central
+:: resolution report :: resolve 1993ms :: artifacts dl 10ms
+	:: modules in use:
+	org.mongodb#bson;5.1.4 from central in [default]
+	org.mongodb#bson-record-codec;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-core;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-sync;5.1.4 from central in [default]
+	org.mongodb.spark#mongo-spark-connector_2.13;11.1.0 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   5   |   1   |   0   |   0   ||   5   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-3af55154-2a6f-4b75-8ac5-bb7278bc462f
+	confs: [default]
+	0 artifacts copied, 5 already retrieved (0kB/9ms)
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+C:\Users\elhar\OneDrive\Desktop\MovieNight - Copy\MovieNight - 
+Copy\.venv\Lib\site-packages\pyspark\testing\utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 
+3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+  require_minimum_pandas_version()
+
+[Stage 5:>                  (0 + 4) / 4][Stage 6:>                (0 + 16) / 25]
+
+[Stage 5:>    (0 + 4) / 4][Stage 6:>  (0 + 16) / 25][Stage 7:>   (0 + 0) / 10]
+
+[Stage 5:===> (3 + 1) / 4][Stage 6:>  (0 + 19) / 25][Stage 7:>   (0 + 0) / 10]
+
+[Stage 5:===> (3 + 1) / 4][Stage 6:>  (0 + 20) / 25][Stage 7:>   (0 + 0) / 10]
+
+                                                                                
+
+[Stage 6:>                (0 + 20) / 25][Stage 7:>                 (0 + 0) / 10]
+
+[Stage 6:===>             (5 + 20) / 25][Stage 7:>                 (0 + 0) / 10]
+
+[Stage 6:========>       (13 + 12) / 25][Stage 7:>                 (0 + 8) / 10]
+
+[Stage 6:========>       (14 + 11) / 25][Stage 7:=>                (1 + 9) / 10]
+
+                                                                                
+
+[Stage 6:======================================>                  (17 + 8) / 25]
+netlib-blas: JNI_OnLoad: dlopen(libopenblas.dll) failed: LoadLibrary failed
+
+[Stage 6:=============================================>           (20 + 5) / 25]
+
+[Stage 6:================>(24 + 1) / 25][Stage 8:>                (0 + 10) / 10]
+
+[Stage 8:>                                                        (0 + 10) / 10]
+
+[Stage 8:>                                                        (0 + 10) / 10]
+
+[Stage 8:=====>                                                    (1 + 9) / 10]
+
+[Stage 8:===========>                                              (2 + 8) / 10]
+
+[Stage 8:=================>                                        (3 + 7) / 10]
+
+[Stage 8:========================================>                 (7 + 3) / 10]
+
+[Stage 8:==============================================>           (8 + 2) / 10]
+
+[Stage 8:====================================================>     (9 + 1) / 10]
+
+[Stage 10:>                                                       (0 + 20) / 24]
+
+[Stage 10:================>                                       (7 + 17) / 24]
+
+[Stage 10:==============================================>         (20 + 4) / 24]
+
+[Stage 10:=================================================>      (21 + 3) / 24]
+
+[Stage 14:>                                                       (0 + 20) / 24]
+
+[Stage 14:=====================================>                  (16 + 8) / 24]
+
+[Stage 14:==============================================>         (20 + 4) / 24]
+
+[Stage 19:>                                                         (0 + 1) / 1]
+
+[Stage 49:>                                                         (0 + 1) / 1]
+26/12/12 03:43:00 WARN SparkEnv: Exception while deleting Spark temp dir: C:\Users\elhar\AppData\Local\Temp\spark-eaae1
+6eb-b554-4152-b4fe-e132eff9fa54\userFiles-977d893e-26d9-41a8-9a0a-c3259515fab2
+java.io.IOException: Failed to delete: C:\Users\elhar\AppData\Local\Temp\spark-eaae16eb-b554-4152-b4fe-e132eff9fa54\use
+rFiles-977d893e-26d9-41a8-9a0a-c3259515fab2\org.mongodb_mongodb-driver-sync-5.1.4.jar
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:310)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:293)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:279)
+	at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:250)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:173)
+	at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:172)
+	at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1062)
+	at org.apache.spark.SparkEnv.stop(SparkEnv.scala:299)
+	at org.apache.spark.SparkContext.$anonfun$stop$25(SparkContext.scala:2409)
+	at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2409)
+	at org.apache.spark.SparkContext.stop(SparkContext.scala:2311)
+	at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:552)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:108)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+[S6] Loaded ALS model from C:\Users\elhar\OneDrive\Desktop\MovieNight - Copy\MovieNight - Copy\data\models\als-r10-i5-reg0.1-seed42
+[S6] Saved recommendations for 201396 user(s).
+[S6] Filled 4 recommendation slot(s) with popularity fallback for 1 user(s).
+SUCCESS: The process with PID 8368 (child process of PID 4500) has been terminated.
+SUCCESS: The process with PID 4500 (child process of PID 20896) has been terminated.
+SUCCESS: The process with PID 20896 (child process of PID 22124) has been terminated.

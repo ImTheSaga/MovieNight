@@ -1,0 +1,6 @@
+added
+updated
+id   title                               year  status   prio  note  avg
+---  ----------------------------------  ----  -------  ----  ----  ---
+260  Star Wars: Episode IV - A New Hope  1977  watched  5     demo  4.1
+removed

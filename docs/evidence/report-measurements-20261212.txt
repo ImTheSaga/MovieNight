@@ -1,0 +1,19 @@
+Supplementary measurements used in the academic report (12 December 2026)
+
+1. S2 join, repeated in mixed order. Same query builder as
+   src/movienight/spark/performance_study.py, one Spark session, Silver Parquet input,
+   adaptive execution and automatic broadcast disabled. Seconds of wall-clock time:
+   run 1 broadcast 5.108
+   run 2 baseline  6.300
+   run 3 broadcast 1.983
+   run 4 baseline  3.746
+   run 5 baseline  3.462
+   run 6 broadcast 1.480
+   run 7 broadcast 1.427
+   run 8 baseline  3.532
+   Runs 1 and 2 are the warm-up run of each variant.
+   Median of the remaining three: baseline 3.532, broadcast 1.480 (ratio 2.39).
+
+2. M3 with genre=Drama, min_ratings=1000, limit 20, explain("executionStats"), MongoDB 8.0.38:
+   forced collection scan (hint $natural): SORT > COLLSCAN, 0 keys, 87585 docs, 90 ms
+   no hint: LIMIT > FETCH > IXSCAN[genres_avg_count], 44 keys, 20 docs, 10 ms

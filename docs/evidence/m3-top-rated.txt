@@ -1,0 +1,22 @@
+#   id      title                                          year  avg    ratings
+--  ------  ---------------------------------------------  ----  -----  -------
+1   171011  Planet Earth II                                2016  4.447  1956   
+2   159817  Planet Earth                                   2006  4.444  2948   
+3   170705  Band of Brothers                               2001  4.427  2811   
+4   318     Shawshank Redemption, The                      1994  4.405  102929 
+5   858     Godfather, The                                 1972  4.317  66440  
+6   202439  Parasite                                       2019  4.312  11670  
+7   179135  Blue Planet II                                 2017  4.3    1163   
+8   198185  Twin Peaks                                     1989  4.299  1140   
+9   50      Usual Suspects, The                            1995  4.265  67750  
+10  1203    12 Angry Men                                   1957  4.265  21863  
+11  1221    Godfather: Part II, The                        1974  4.264  43111  
+12  163809  Over the Garden Wall                           2013  4.264  1397   
+13  2019    Seven Samurai (Shichinin no samurai)           1954  4.25   16531  
+14  142115  The Blue Planet                                2001  4.247  1061   
+15  166024  Whiplash                                       2013  4.24   3080   
+16  527     Schindler's List                               1993  4.237  73849  
+17  2959    Fight Club                                     1999  4.229  77332  
+18  904     Rear Window                                    1954  4.227  24883  
+19  5618    Spirited Away (Sen to Chihiro no kamikakushi)  2001  4.213  33333  
+20  286897  Spider-Man: Across the Spider-Verse            2023  4.207  1133   

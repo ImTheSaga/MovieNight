@@ -1,0 +1,22 @@
+MovieLens 32M size and integrity check
+Audit date: 2026-12-04
+
+Local files (CSV line count includes one header row):
+  movies.csv  : 87,585 records; 4,242,926 bytes
+  ratings.csv : 32,000,204 records; 877,076,222 bytes (about 837 MiB)
+  tags.csv    : 2,000,072 records; 72,353,890 bytes
+  links.csv   : 87,585 records; 1,950,748 bytes
+
+Integrity check: `md5sum -c checksums.txt` passed for links.csv, movies.csv,
+ratings.csv and tags.csv.
+
+Brief size rules:
+  Spark: at least 1,000,000 records or 300 MB raw. The full ratings.csv alone
+  exceeds both thresholds, provided the Spark pipeline reads all ratings.
+  MongoDB: at least 100,000 documents across collections. The default loader
+  reads all 32,000,204 ratings, so the input supports this threshold by a wide
+  margin. The live MongoDB count after a fresh rebuild is not verified in this
+  sandbox.
+
+Raw files stay under data/ml-32m/ and are excluded by .gitignore. They are not
+part of repository evidence or the submission archive.

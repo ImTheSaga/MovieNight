@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Local environment secrets
+.env
+
+# Trained Spark models can be large
+/data/models/
+
+# Raw MovieLens data is downloadable and must not be committed
+/data/ml-32m/
+
+# Prepared Spark Silver datasets
+/data/silver/

@@ -1,0 +1,22 @@
+rank  id    title                                             year  genres                                           ratings
+----  ----  ------------------------------------------------  ----  -----------------------------------------------  -------
+1     318   Shawshank Redemption, The                         1994  Crime, Drama                                     102929 
+2     356   Forrest Gump                                      1994  Comedy, Drama, Romance, War                      100296 
+3     296   Pulp Fiction                                      1994  Comedy, Crime, Drama, Thriller                   98409  
+4     2571  Matrix, The                                       1999  Action, Sci-Fi, Thriller                         93808  
+5     593   Silence of the Lambs, The                         1991  Crime, Horror, Thriller                          90330  
+6     260   Star Wars: Episode IV - A New Hope                1977  Action, Adventure, Sci-Fi                        85010  
+7     2959  Fight Club                                        1999  Action, Crime, Drama, Thriller                   77332  
+8     480   Jurassic Park                                     1993  Action, Adventure, Sci-Fi, Thriller              75233  
+9     527   Schindler's List                                  1993  Drama, War                                       73849  
+10    4993  Lord of the Rings: The Fellowship of the Ring, T  2001  Adventure, Fantasy                               73122  
+11    1196  Star Wars: Episode V - The Empire Strikes Back    1980  Action, Adventure, Sci-Fi                        72151  
+12    110   Braveheart                                        1995  Action, Drama, War                               69482  
+13    1     Toy Story                                         1995  Adventure, Animation, Children, Comedy, Fantasy  68997  
+14    589   Terminator 2: Judgment Day                        1991  Action, Sci-Fi                                   68383  
+15    50    Usual Suspects, The                               1995  Crime, Mystery, Thriller                         67750  
+16    1210  Star Wars: Episode VI - Return of the Jedi        1983  Action, Adventure, Sci-Fi                        67496  
+17    5952  Lord of the Rings: The Two Towers, The            2002  Adventure, Fantasy                               67463  
+18    7153  Lord of the Rings: The Return of the King, The    2003  Action, Adventure, Drama, Fantasy                67449  
+19    1198  Raiders of the Lost Ark (Indiana Jones and the R  1981  Action, Adventure                                67408  
+20    858   Godfather, The                                    1972  Crime, Drama                                     66440  

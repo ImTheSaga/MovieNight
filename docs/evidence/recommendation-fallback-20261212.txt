@@ -1,0 +1,7 @@
+Database: movienight_coldstart_20261206_1809
+User with fallback items: 169558
+Recommendation model: als-r10-i5-reg0.1-seed42
+Total unseen recommendations: 10
+Popularity fallback items: 4
+Fallback popularity ranks: [1, 2, 3, 4]
+Rated movies in this recommendation list: 0

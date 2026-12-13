@@ -1,0 +1,1090 @@
+movies                       validator updated
+ratings                      validator updated
+tags                         validator updated
+users                        validator updated
+watchlists                   validator updated
+recommendations              validator updated
+gold_popularity_vs_rating    validator updated
+gold_popularity_summary      validator updated
+gold_top10_by_genre          validator updated
+gold_tag_frequency           validator updated
+gold_tag_by_genre            validator updated
+gold_genre_stats             exists
+gold_decade_trends           exists
+gold_als_evaluation          exists
+[movies] not empty, skipping (use --drop to reload)
+[ratings] not empty, skipping (use --drop to reload)
+[tags] not empty, skipping (use --drop to reload)
+[derived] building movies.stats ...
+[derived] movies.stats done in 13s
+[derived] building users ...
+[derived] users done in 15s
+movies with ratings: 84432
+users: 200948
+[indexes] movies: building 7 index(es)...
+[indexes] movies: done in 0.0s
+[indexes] ratings: building 2 index(es)...
+[indexes] ratings: done in 0.0s
+[indexes] tags: building 2 index(es)...
+[indexes] tags: done in 0.0s
+[indexes] watchlists: building 3 index(es)...
+[indexes] watchlists: done in 0.0s
+[indexes] recommendations: building 1 index(es)...
+[indexes] recommendations: done in 0.0s
+[indexes] gold_popularity_vs_rating: building 4 index(es)...
+[indexes] gold_popularity_vs_rating: done in 0.0s
+[indexes] gold_popularity_summary: building 1 index(es)...
+[indexes] gold_popularity_summary: done in 0.0s
+[indexes] gold_top10_by_genre: building 1 index(es)...
+[indexes] gold_top10_by_genre: done in 0.0s
+[indexes] gold_tag_frequency: building 2 index(es)...
+[indexes] gold_tag_frequency: done in 0.0s
+[indexes] gold_tag_by_genre: building 2 index(es)...
+[indexes] gold_tag_by_genre: done in 0.0s
+[indexes] gold_genre_stats: building 1 index(es)...
+[indexes] gold_genre_stats: done in 0.0s
+[indexes] gold_decade_trends: building 1 index(es)...
+[indexes] gold_decade_trends: done in 0.0s
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/04 21:39:56 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+org.mongodb.spark#mongo-spark-connector_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-7c38fb12-99cb-45d5-884c-87d8bf39a551;1.0
+	confs: [default]
+	found org.mongodb.spark#mongo-spark-connector_2.13;10.5.0 in central
+	found org.mongodb#mongodb-driver-sync;5.1.4 in central
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+	found org.mongodb#bson;5.1.4 in central
+	found org.mongodb#mongodb-driver-core;5.1.4 in central
+	found org.mongodb#bson-record-codec;5.1.4 in central
+:: resolution report :: resolve 2474ms :: artifacts dl 3ms
+	:: modules in use:
+	org.mongodb#bson;5.1.4 from central in [default]
+	org.mongodb#bson-record-codec;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-core;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-sync;5.1.4 from central in [default]
+	org.mongodb.spark#mongo-spark-connector_2.13;10.5.0 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   5   |   1   |   0   |   0   ||   5   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-7c38fb12-99cb-45d5-884c-87d8bf39a551
+	confs: [default]
+	0 artifacts copied, 5 already retrieved (0kB/3ms)
+26/12/04 21:39:59 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+  require_minimum_pandas_version()
+
+[Stage 0:>                                                          (0 + 4) / 4]
+
+[Stage 0:=============================>                             (2 + 2) / 4]
+
+                                                                                
+
+[Stage 4:>                                                          (0 + 4) / 4]
+
+                                                                                
+
+[Stage 13:>                                                      (0 + 22) / 329]
+
+[Stage 13:>                                                      (3 + 22) / 329]
+
+[Stage 13:==>                                                   (14 + 22) / 329]
+
+[Stage 13:===>                                                  (20 + 22) / 329]
+
+[Stage 13:===>                                                  (22 + 22) / 329]
+
+[Stage 13:===>                                                  (23 + 22) / 329]
+
+[Stage 13:===>                                                  (24 + 22) / 329]
+
+[Stage 13:====>                                                 (25 + 22) / 329]
+
+[Stage 13:====>                                                 (26 + 22) / 329]
+
+[Stage 13:====>                                                 (27 + 22) / 329]
+
+[Stage 13:====>                                                 (29 + 22) / 329]
+
+[Stage 13:=====>                                                (31 + 22) / 329]
+
+[Stage 13:=====>                                                (36 + 22) / 329]
+
+[Stage 13:======>                                               (40 + 22) / 329]
+
+[Stage 13:=======>                                              (44 + 22) / 329]
+
+[Stage 13:=======>                                              (45 + 22) / 329]
+
+[Stage 13:=======>                                              (46 + 22) / 329]
+
+[Stage 13:========>                                             (49 + 22) / 329]
+
+[Stage 13:========>                                             (50 + 22) / 329]
+
+[Stage 13:========>                                             (54 + 22) / 329]
+
+[Stage 13:=========>                                            (57 + 22) / 329]
+
+[Stage 13:==========>                                           (61 + 22) / 329]
+
+[Stage 13:==========>                                           (64 + 22) / 329]
+
+[Stage 13:==========>                                           (65 + 22) / 329]
+
+[Stage 13:==========>                                           (66 + 22) / 329]
+
+[Stage 13:==========>                                           (67 + 22) / 329]
+
+[Stage 13:===========>                                          (69 + 22) / 329]
+
+[Stage 13:===========>                                          (71 + 23) / 329]
+
+[Stage 13:============>                                         (76 + 22) / 329]
+
+[Stage 13:============>                                         (78 + 22) / 329]
+
+[Stage 13:=============>                                        (84 + 22) / 329]
+
+[Stage 13:=============>                                        (85 + 22) / 329]
+
+[Stage 13:==============>                                       (87 + 22) / 329]
+
+[Stage 13:==============>                                       (88 + 22) / 329]
+
+[Stage 13:==============>                                       (91 + 22) / 329]
+
+[Stage 13:===============>                                      (93 + 22) / 329]
+
+[Stage 13:===============>                                      (96 + 22) / 329]
+
+[Stage 13:================>                                    (100 + 22) / 329]
+
+[Stage 13:================>                                    (105 + 22) / 329]
+
+[Stage 13:=================>                                   (107 + 22) / 329]
+
+[Stage 13:=================>                                   (110 + 22) / 329]
+
+[Stage 13:=================>                                   (111 + 22) / 329]
+
+[Stage 13:==================>                                  (114 + 22) / 329]
+
+[Stage 13:==================>                                  (116 + 22) / 329]
+
+[Stage 13:===================>                                 (119 + 22) / 329]
+
+[Stage 13:===================>                                 (120 + 22) / 329]
+
+[Stage 13:====================>                                (130 + 22) / 329]
+
+[Stage 13:=====================>                               (132 + 22) / 329]
+
+[Stage 13:=====================>                               (134 + 22) / 329]
+
+[Stage 13:=====================>                               (136 + 22) / 329]
+
+[Stage 13:======================>                              (137 + 22) / 329]
+
+[Stage 13:======================>                              (140 + 22) / 329]
+
+[Stage 13:======================>                              (141 + 22) / 329]
+
+[Stage 13:=======================>                             (143 + 22) / 329]
+
+[Stage 13:=======================>                             (144 + 22) / 329]
+
+[Stage 13:=======================>                             (145 + 22) / 329]
+
+[Stage 13:========================>                            (149 + 22) / 329]
+
+[Stage 13:========================>                            (155 + 22) / 329]
+
+[Stage 13:=========================>                           (158 + 22) / 329]
+
+[Stage 13:=========================>                           (160 + 22) / 329]
+
+[Stage 13:=========================>                           (161 + 22) / 329]
+
+[Stage 13:==========================>                          (162 + 22) / 329]
+
+[Stage 13:==========================>                          (163 + 22) / 329]
+
+[Stage 13:==========================>                          (165 + 22) / 329]
+
+[Stage 13:===========================>                         (168 + 22) / 329]
+
+[Stage 13:===========================>                         (169 + 22) / 329]
+
+[Stage 13:===========================>                         (172 + 22) / 329]
+
+[Stage 13:============================>                        (174 + 22) / 329]
+
+[Stage 13:============================>                        (175 + 22) / 329]
+
+[Stage 13:============================>                        (178 + 22) / 329]
+
+[Stage 13:============================>                        (179 + 22) / 329]
+
+[Stage 13:============================>                        (180 + 22) / 329]
+
+[Stage 13:=============================>                       (181 + 22) / 329]
+
+[Stage 13:=============================>                       (182 + 22) / 329]
+
+[Stage 13:=============================>                       (183 + 22) / 329]
+
+[Stage 13:=============================>                       (185 + 22) / 329]
+
+[Stage 13:=============================>                       (186 + 22) / 329]
+
+[Stage 13:==============================>                      (189 + 22) / 329]
+
+[Stage 13:===============================>                     (193 + 22) / 329]
+
+[Stage 13:===============================>                     (194 + 22) / 329]
+
+[Stage 13:===============================>                     (196 + 22) / 329]
+
+[Stage 13:================================>                    (199 + 22) / 329]
+
+[Stage 13:================================>                    (201 + 22) / 329]
+
+[Stage 13:================================>                    (202 + 22) / 329]
+
+[Stage 13:=================================>                   (205 + 22) / 329]
+
+[Stage 13:=================================>                   (206 + 22) / 329]
+
+[Stage 13:=================================>                   (209 + 22) / 329]
+
+[Stage 13:=================================>                   (210 + 22) / 329]
+
+[Stage 13:==================================>                  (215 + 22) / 329]
+
+[Stage 13:==================================>                  (216 + 22) / 329]
+
+[Stage 13:===================================>                 (220 + 22) / 329]
+
+[Stage 13:===================================>                 (221 + 22) / 329]
+
+[Stage 13:===================================>                 (222 + 22) / 329]
+
+[Stage 13:====================================>                (224 + 22) / 329]
+
+[Stage 13:====================================>                (227 + 22) / 329]
+
+[Stage 13:====================================>                (229 + 22) / 329]
+
+[Stage 13:=====================================>               (232 + 22) / 329]
+
+[Stage 13:=====================================>               (233 + 22) / 329]
+
+[Stage 13:======================================>              (237 + 22) / 329]
+
+[Stage 13:======================================>              (239 + 22) / 329]
+
+[Stage 13:=======================================>             (243 + 22) / 329]
+
+[Stage 13:=======================================>             (246 + 22) / 329]
+
+[Stage 13:=======================================>             (248 + 21) / 329]
+
+[Stage 13:========================================>            (251 + 22) / 329]
+
+[Stage 13:========================================>            (253 + 22) / 329]
+
+[Stage 13:=========================================>           (255 + 22) / 329]
+
+[Stage 13:=========================================>           (257 + 22) / 329]
+
+[Stage 13:=========================================>           (260 + 22) / 329]
+
+[Stage 13:==========================================>          (261 + 22) / 329]
+
+[Stage 13:==========================================>          (262 + 22) / 329]
+
+[Stage 13:==========================================>          (265 + 22) / 329]
+
+[Stage 13:===========================================>         (272 + 22) / 329]
+
+[Stage 13:===========================================>         (273 + 22) / 329]
+
+[Stage 13:============================================>        (274 + 22) / 329]
+
+[Stage 13:============================================>        (277 + 22) / 329]
+
+[Stage 13:============================================>        (278 + 22) / 329]
+
+[Stage 13:=============================================>       (283 + 22) / 329]
+
+[Stage 13:=============================================>       (284 + 22) / 329]
+
+[Stage 13:=============================================>       (285 + 22) / 329]
+
+[Stage 13:==============================================>      (288 + 22) / 329]
+
+[Stage 13:===============================================>     (294 + 22) / 329]
+
+[Stage 13:===============================================>     (295 + 22) / 329]
+
+[Stage 13:===============================================>     (297 + 22) / 329]
+
+[Stage 13:================================================>    (298 + 22) / 329]
+
+[Stage 13:================================================>    (299 + 22) / 329]
+
+[Stage 13:================================================>    (303 + 22) / 329]
+
+[Stage 13:=================================================>   (305 + 22) / 329]
+
+[Stage 13:=================================================>   (306 + 22) / 329]
+
+[Stage 13:=================================================>   (308 + 21) / 329]
+
+[Stage 13:=================================================>   (309 + 20) / 329]
+
+[Stage 13:==================================================>  (311 + 18) / 329]
+
+[Stage 13:====================================================> (320 + 9) / 329]
+
+[Stage 13:=====================================================>(324 + 5) / 329]
+
+[Stage 13:=====================================================>(325 + 4) / 329]
+
+[Stage 13:=====================================================>(327 + 2) / 329]
+
+[Stage 13:=====================================================>(328 + 1) / 329]
+
+[Stage 15:>                                                       (0 + 22) / 24]
+
+[Stage 15:====>                                                   (2 + 22) / 24]
+
+[Stage 15:==================>                                     (8 + 16) / 24]
+
+[Stage 15:==============================================>         (20 + 4) / 24]
+
+[Stage 15:===================================================>    (22 + 2) / 24]
+
+                                                                                
+
+[Stage 22:>                                                       (0 + 22) / 24]
+
+[Stage 22:======================>                                (10 + 14) / 24]
+
+[Stage 22:===================================================>    (22 + 2) / 24]
+
+                                                                                
+
+[Stage 24:===================================>                    (15 + 9) / 24]
+
+                                                                                
+
+[Stage 32:>                                                       (0 + 22) / 22]
+
+[Stage 32:=======>                                                (3 + 19) / 22]
+
+[Stage 32:==========>                                             (4 + 18) / 22]
+
+[Stage 32:============>                                           (5 + 17) / 22]
+
+[Stage 32:=================>                                      (7 + 15) / 22]
+
+[Stage 32:=================================>                      (13 + 9) / 22]
+
+[Stage 32:===================================>                    (14 + 8) / 22]
+
+[Stage 32:===========================================>            (17 + 5) / 22]
+
+                                                                                
+
+[Stage 36:==>                                                     (1 + 21) / 22]
+
+[Stage 36:=========================>                             (10 + 12) / 22]
+
+                                                                                
+[Silver] movies: source=87,585, silver=87,585, quarantined=0
+[Silver] ratings: source=32,000,204, silver=32,000,204, quarantined=0
+[Silver] tags: source=2,000,049, silver=2,000,049, quarantined=0
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/04 21:41:18 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+org.mongodb.spark#mongo-spark-connector_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-336963e2-76ee-4250-a820-04c031aee706;1.0
+	confs: [default]
+	found org.mongodb.spark#mongo-spark-connector_2.13;10.5.0 in central
+	found org.mongodb#mongodb-driver-sync;5.1.4 in central
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+	found org.mongodb#bson;5.1.4 in central
+	found org.mongodb#mongodb-driver-core;5.1.4 in central
+	found org.mongodb#bson-record-codec;5.1.4 in central
+:: resolution report :: resolve 2537ms :: artifacts dl 3ms
+	:: modules in use:
+	org.mongodb#bson;5.1.4 from central in [default]
+	org.mongodb#bson-record-codec;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-core;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-sync;5.1.4 from central in [default]
+	org.mongodb.spark#mongo-spark-connector_2.13;10.5.0 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   5   |   1   |   0   |   0   ||   5   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-336963e2-76ee-4250-a820-04c031aee706
+	confs: [default]
+	0 artifacts copied, 5 already retrieved (0kB/3ms)
+26/12/04 21:41:20 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+  require_minimum_pandas_version()
+26/12/04 21:41:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:25 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:26 WARN CaseInsensitiveStringMap: Converting duplicated key ignoreNullValues into CaseInsensitiveStringMap.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 4:====================================================>    (23 + 2) / 25]
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:28 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+                                                                                
+26/12/04 21:41:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:29 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 16:>                                                         (0 + 1) / 1]
+
+                                                                                
+26/12/04 21:41:32 WARN Executor: Managed memory leak detected; size = 5246940 bytes, task 0.0 in stage 30.0 (TID 55)
+26/12/04 21:41:33 WARN Executor: Managed memory leak detected; size = 5246940 bytes, task 0.0 in stage 40.0 (TID 57)
+
+[Stage 45:>                                                         (0 + 1) / 1]
+netlib-blas: JNI_OnLoad: dlopen(libblas.so.3) failed: libblas.so.3: cannot open shared object file: No such file or directory
+
+                                                                                
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN CaseInsensitiveStringMap: Converting duplicated key ignoreNullValues into CaseInsensitiveStringMap.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:35 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 93:>                                                       (0 + 22) / 25]
+
+[Stage 93:==>                                                     (1 + 22) / 25]
+
+[Stage 93:======================>                                (10 + 15) / 25]
+
+[Stage 93:===================================================>    (23 + 2) / 25]
+26/12/04 21:41:36 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:36 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:36 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:36 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:37 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+                                                                                
+26/12/04 21:41:37 WARN CaseInsensitiveStringMap: Converting duplicated key ignoreNullValues into CaseInsensitiveStringMap.
+26/12/04 21:41:38 WARN CaseInsensitiveStringMap: Converting duplicated key ignoreNullValues into CaseInsensitiveStringMap.
+
+[Stage 145:>                                                      (0 + 22) / 22]
+
+[Stage 145:===============>                                       (6 + 16) / 22]
+
+[Stage 145:===========================>                          (11 + 11) / 22]
+
+[Stage 145:==================================================>    (20 + 2) / 22]
+
+[Stage 145:====================================================>  (21 + 1) / 22]
+
+                                                                                
+26/12/04 21:41:42 WARN CaseInsensitiveStringMap: Converting duplicated key ignoreNullValues into CaseInsensitiveStringMap.
+26/12/04 21:41:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:42 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 154:==================================================>    (22 + 2) / 24]
+26/12/04 21:41:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 157:==================================================>    (22 + 2) / 24]
+26/12/04 21:41:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:43 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+                                                                                
+
+[Stage 166:================>                                      (7 + 17) / 24]
+
+[Stage 166:====================================================>  (23 + 1) / 24]
+
+[Stage 169:>                                                      (0 + 22) / 24]
+
+[Stage 169:==================================================>    (22 + 2) / 24]
+
+                                                                                
+26/12/04 21:41:46 WARN CaseInsensitiveStringMap: Converting duplicated key ignoreNullValues into CaseInsensitiveStringMap.
+
+[Stage 202:======>                                                (3 + 21) / 24]
+
+                                                                                
+26/12/04 21:41:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:48 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+26/12/04 21:41:49 WARN WindowExec: No Partition Defined for Window operation! Moving all data to a single partition, this can cause serious performance degradation.
+
+[Stage 255:>                                                      (0 + 22) / 25]
+
+[Stage 255:===========>                                           (5 + 20) / 25]
+
+[Stage 255:=======================>                              (11 + 14) / 25]
+
+[Stage 255:=====================================>                 (17 + 8) / 25]
+
+[Stage 255:================================================>      (22 + 3) / 25]
+
+                                                                                
+
+[Stage 259:>                                                      (0 + 22) / 25]
+
+[Stage 259:==>                                                    (1 + 22) / 25]
+
+[Stage 259:===========>                                           (5 + 20) / 25]
+
+[Stage 259:===============>                                       (7 + 18) / 25]
+
+[Stage 259:==============================>                       (14 + 11) / 25]
+
+[Stage 259:=====================================>                 (17 + 8) / 25]
+
+[Stage 259:==================================================>    (23 + 2) / 25]
+
+[Stage 260:>                                                      (0 + 22) / 25]
+
+[Stage 260:====>                                                  (2 + 22) / 25]
+
+[Stage 260:================================>                     (15 + 10) / 25]
+
+[Stage 261:>                                                      (0 + 10) / 10]
+
+                                                                                
+
+[Stage 263:>                                                      (0 + 22) / 25]
+
+[Stage 263:====>                                                  (2 + 22) / 25]
+
+[Stage 263:========>                                              (4 + 21) / 25]
+
+[Stage 263:===========>                                           (5 + 20) / 25]
+
+[Stage 263:=================>                                     (8 + 17) / 25]
+
+[Stage 263:=======================>                              (11 + 14) / 25]
+
+[Stage 263:============================================>          (20 + 5) / 25]
+
+[Stage 264:>                                                      (0 + 10) / 10]
+
+[Stage 264:=====>                                                  (1 + 9) / 10]
+
+[Stage 264:==================================================>     (9 + 1) / 10]
+
+                                                                                
+
+[Stage 269:================>                                       (3 + 7) / 10]
+
+[Stage 275:======================>                                 (4 + 6) / 10]
+
+                                                                                
+
+[Stage 291:=====>                                                  (1 + 9) / 10]
+
+[Stage 291:==================================================>     (9 + 1) / 10]
+
+                                                                                
+
+[Stage 306:>                                                      (0 + 10) / 10]
+
+                                                                                
+
+[Stage 335:>                                                      (0 + 22) / 25]
+
+[Stage 335:>              (0 + 22) / 25][Stage 337:>                (0 + 0) / 3]
+
+[Stage 335:==>            (4 + 21) / 25][Stage 337:>                (0 + 1) / 3]
+
+                                                                                
+
+[Stage 335:====================================================>  (24 + 1) / 25]
+[54.820s][warning][gc,alloc] Executor task launch worker for task 3.0 in stage 353.0 (TID 1149): Retried waiting for GCLocker too often allocating 1048578 words
+[54.826s][warning][gc,alloc] Executor task launch worker for task 10.0 in stage 353.0 (TID 1156): Retried waiting for GCLocker too often allocating 1048578 words
+26/12/04 21:42:12 WARN TaskMemoryManager: Failed to allocate a page (8388608 bytes), try spilling task memory.
+java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.unsafe.memory.HeapMemoryAllocator.allocate(HeapMemoryAllocator.java:72)
+	at org.apache.spark.memory.TaskMemoryManager.allocatePageInternal(TaskMemoryManager.java:568)
+	at org.apache.spark.memory.TaskMemoryManager.allocatePage(TaskMemoryManager.java:505)
+	at org.apache.spark.memory.MemoryConsumer.allocateArray(MemoryConsumer.java:99)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.growPointerArrayIfNecessary(UnsafeExternalSorter.java:419)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.allocateMemoryForRecordIfNecessary(UnsafeExternalSorter.java:476)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.insertRecord(UnsafeExternalSorter.java:527)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.insertRow(UnsafeExternalRowSorter.java:141)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.sort_addToSorter_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda/0x0000767ed0e51480.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+[54.831s][warning][gc,alloc] Executor task launch worker for task 5.0 in stage 353.0 (TID 1151): Retried waiting for GCLocker too often allocating 1048578 words
+26/12/04 21:42:12 WARN TaskMemoryManager: Failed to allocate a page (8388608 bytes), try spilling task memory.
+java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.unsafe.memory.HeapMemoryAllocator.allocate(HeapMemoryAllocator.java:72)
+	at org.apache.spark.memory.TaskMemoryManager.allocatePageInternal(TaskMemoryManager.java:568)
+	at org.apache.spark.memory.TaskMemoryManager.allocatePage(TaskMemoryManager.java:505)
+	at org.apache.spark.memory.MemoryConsumer.allocateArray(MemoryConsumer.java:99)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.growPointerArrayIfNecessary(UnsafeExternalSorter.java:419)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.allocateMemoryForRecordIfNecessary(UnsafeExternalSorter.java:476)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.insertRecord(UnsafeExternalSorter.java:527)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.insertRow(UnsafeExternalRowSorter.java:141)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.sort_addToSorter_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda/0x0000767ed0e51480.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+26/12/04 21:42:12 WARN TaskMemoryManager: Failed to allocate a page (8388608 bytes), try spilling task memory.
+java.lang.OutOfMemoryError: Java heap space
+	at org.apache.spark.unsafe.memory.HeapMemoryAllocator.allocate(HeapMemoryAllocator.java:72)
+	at org.apache.spark.memory.TaskMemoryManager.allocatePageInternal(TaskMemoryManager.java:568)
+	at org.apache.spark.memory.TaskMemoryManager.allocatePage(TaskMemoryManager.java:505)
+	at org.apache.spark.memory.MemoryConsumer.allocateArray(MemoryConsumer.java:99)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.growPointerArrayIfNecessary(UnsafeExternalSorter.java:419)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.allocateMemoryForRecordIfNecessary(UnsafeExternalSorter.java:476)
+	at org.apache.spark.util.collection.unsafe.sort.UnsafeExternalSorter.insertRecord(UnsafeExternalSorter.java:527)
+	at org.apache.spark.sql.execution.UnsafeExternalRowSorter.insertRow(UnsafeExternalRowSorter.java:141)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.sort_addToSorter_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage4.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.hashAgg_doAggregateWithoutKey_0$(Unknown Source)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage6.processNext(Unknown Source)
+	at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:44)
+	at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:50)
+	at scala.collection.Iterator$$anon$9.hasNext(Iterator.scala:593)
+	at org.apache.spark.shuffle.sort.BypassMergeSortShuffleWriter.write(BypassMergeSortShuffleWriter.java:153)
+	at org.apache.spark.shuffle.ShuffleWriteProcessor.write(ShuffleWriteProcessor.scala:58)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:111)
+	at org.apache.spark.scheduler.ShuffleMapTask.runTask(ShuffleMapTask.scala:54)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:240)
+	at org.apache.spark.scheduler.Task.run(Task.scala:147)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:903)
+	at org.apache.spark.executor.Executor$TaskRunner$$Lambda/0x0000767ed0e51480.apply(Unknown Source)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:86)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:83)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:97)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:906)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.runWith(Thread.java:1596)
+
+[Stage 353:>                                                      (0 + 22) / 24]
+
+[Stage 353:==>                                                    (1 + 23) / 24]
+
+[Stage 353:==================================================>    (22 + 2) / 24]
+
+                                                                                
+######## S1 ########
+{'kind': 'correlation', 'scope': 'all_movies', 'movies': 84432, 'pearson': 0.0976, 'pearsonLogCount': 0.1842, 'spearman': 0.1549, 'computedAt': datetime.datetime(2026, 12, 4, 19, 41, 35, 257343, tzinfo=datetime.timezone.utc), '_id': ObjectId('6b13176fe70726d2fe1e9914')}
+{'kind': 'correlation', 'scope': 'min_500_ratings', 'movies': 6226, 'pearson': 0.2502, 'pearsonLogCount': 0.2536, 'spearman': 0.2238, 'minRatings': 500, 'computedAt': datetime.datetime(2026, 12, 4, 19, 41, 35, 257343, tzinfo=datetime.timezone.utc), '_id': ObjectId('6b13176fe70726d2fe1e9915')}
+{'kind': 'overlap', 'k': 10, 'overlap': 1, 'overlapPct': 10.0, 'minRatings': 500, 'computedAt': datetime.datetime(2026, 12, 4, 19, 41, 35, 257343, tzinfo=datetime.timezone.utc), '_id': ObjectId('6b13176fe70726d2fe1e9916')}
+{'kind': 'overlap', 'k': 50, 'overlap': 9, 'overlapPct': 18.0, 'minRatings': 500, 'computedAt': datetime.datetime(2026, 12, 4, 19, 41, 35, 257343, tzinfo=datetime.timezone.utc), '_id': ObjectId('6b13176fe70726d2fe1e9917')}
+{'kind': 'overlap', 'k': 100, 'overlap': 22, 'overlapPct': 22.0, 'minRatings': 500, 'computedAt': datetime.datetime(2026, 12, 4, 19, 41, 35, 257343, tzinfo=datetime.timezone.utc), '_id': ObjectId('6b13176fe70726d2fe1e9918')}
+{'kind': 'overlap', 'k': 500, 'overlap': 125, 'overlapPct': 25.0, 'minRatings': 500, 'computedAt': datetime.datetime(2026, 12, 4, 19, 41, 35, 257343, tzinfo=datetime.timezone.utc), '_id': ObjectId('6b13176fe70726d2fe1e9919')}
+
+######## S2 ########
++-----------+-----------+---------+----------------+-----------------+
+|genre      |ratingCount|avgRating|ratingVolumeRank|averageRatingRank|
++-----------+-----------+---------+----------------+-----------------+
+|Drama      |13973271   |3.682    |1               |5                |
+|Comedy     |11206926   |3.432    |2               |18               |
+|Action     |9665213    |3.476    |3               |16               |
+|Thriller   |8679464    |3.532    |4               |12               |
+|Adventure  |7590522    |3.523    |5               |13               |
+|Sci-Fi     |5717337    |3.492    |6               |15               |
+|Romance    |5524615    |3.545    |7               |11               |
+|Crime      |5373051    |3.692    |8               |3                |
+|Fantasy    |3702759    |3.512    |9               |14               |
+|Children   |2731841    |3.439    |10              |17               |
+|Mystery    |2615322    |3.673    |11              |6                |
+|Horror     |2492315    |3.307    |12              |19               |
+|Animation  |2214562    |3.615    |13              |7                |
+|War        |1594110    |3.792    |14              |2                |
+|IMAX       |1494179    |3.593    |15              |9                |
+|Musical    |1159516    |3.554    |16              |10               |
+|Western    |596654     |3.6      |17              |8                |
+|Documentary|427353     |3.691    |18              |4                |
+|Film-Noir  |304710     |3.916    |19              |1                |
++-----------+-----------+---------+----------------+-----------------+
+
+
+######## S3 ########
++-----------+------+----------+------------+------------------+---------+--------------+----------+
+|genre      |decade|movieCount|totalRatings|avgRatingsPerMovie|avgRating|popularityRank|ratingRank|
++-----------+------+----------+------------+------------------+---------+--------------+----------+
+|Action     |1890  |3         |27          |9.0               |2.222    |14            |14        |
+|Action     |1900  |8         |1138        |142.3             |3.687    |12            |7         |
+|Action     |1910  |15        |214         |14.3              |3.1      |13            |13        |
+|Action     |1920  |24        |1551        |64.6              |3.733    |11            |4         |
+|Action     |1930  |96        |18591       |193.7             |3.694    |9             |6         |
+|Action     |1940  |125       |9848        |78.8              |3.863    |10            |2         |
+|Action     |1950  |205       |65190       |318.0             |3.993    |8             |1         |
+|Action     |1960  |394       |194705      |494.2             |3.832    |6             |3         |
+|Action     |1970  |805       |331078      |411.3             |3.714    |5             |5         |
+|Action     |1980  |932       |1303992     |1399.1            |3.659    |4             |8         |
+|Action     |1990  |1181      |3019217     |2556.5            |3.351    |1             |12        |
+|Action     |2000  |1885      |2896325     |1536.5            |3.445    |2             |10        |
+|Action     |2010  |2739      |1720427     |628.1             |3.507    |3             |9         |
+|Action     |2020  |870       |95337       |109.6             |3.361    |7             |11        |
+|Adventure  |1900  |8         |1144        |143.0             |3.705    |12            |7         |
+|Adventure  |1910  |18        |332         |18.4              |3.092    |13            |13        |
+|Adventure  |1920  |50        |5143        |102.9             |3.81     |11            |2         |
+|Adventure  |1930  |125       |48497       |388.0             |3.8      |9             |3         |
+|Adventure  |1940  |143       |18448       |129.0             |3.777    |10            |5         |
+|Adventure  |1950  |269       |115729      |430.2             |3.918    |7             |1         |
+|Adventure  |1960  |397       |222739      |561.1             |3.793    |6             |4         |
+|Adventure  |1970  |381       |317279      |832.8             |3.741    |5             |6         |
+|Adventure  |1980  |480       |1084535     |2259.4            |3.643    |4             |8         |
+|Adventure  |1990  |545       |1998341     |3666.7            |3.362    |2             |12        |
+|Adventure  |2000  |958       |2427199     |2533.6            |3.525    |1             |10        |
+|Adventure  |2010  |1366      |1284307     |940.2             |3.527    |3             |9         |
+|Adventure  |2020  |406       |64888       |159.8             |3.387    |8             |11        |
+|Animation  |1870  |1         |1           |1.0               |4.0      |15            |1         |
+|Animation  |1880  |1         |1           |1.0               |3.0      |16            |15        |
+|Animation  |1890  |2         |33          |16.5              |2.818    |14            |16        |
+|Animation  |1900  |7         |58          |8.3               |3.233    |13            |14        |
+|Animation  |1910  |17        |192         |11.3              |3.362    |12            |13        |
+|Animation  |1920  |42        |2032        |48.4              |3.45     |11            |12        |
+|Animation  |1930  |266       |23612       |88.8              |3.529    |10            |8         |
+|Animation  |1940  |329       |56098       |170.5             |3.519    |5             |10        |
+|Animation  |1950  |283       |54791       |193.6             |3.578    |6             |7         |
+|Animation  |1960  |161       |46044       |286.0             |3.591    |8             |6         |
+|Animation  |1970  |222       |48830       |220.0             |3.481    |7             |11        |
+|Animation  |1980  |353       |166129      |470.6             |3.707    |4             |2         |
+|Animation  |1990  |362       |582728      |1609.7            |3.65     |2             |3         |
+|Animation  |2000  |781       |796727      |1020.1            |3.606    |1             |4         |
+|Animation  |2010  |1345      |411269      |305.8             |3.596    |3             |5         |
+|Animation  |2020  |409       |25819       |63.1              |3.524    |9             |9         |
+|Children   |1890  |1         |22          |22.0              |2.841    |13            |13        |
+|Children   |1900  |5         |21          |4.2               |2.571    |14            |14        |
+|Children   |1910  |6         |72          |12.0              |2.889    |12            |12        |
+|Children   |1920  |10        |1733        |173.3             |3.443    |11            |8         |
+|Children   |1930  |64        |55546       |867.9             |3.759    |9             |1         |
+|Children   |1940  |123       |74938       |609.3             |3.646    |7             |2         |
+|Children   |1950  |142       |62256       |438.4             |3.558    |8             |3         |
+|Children   |1960  |170       |83404       |490.6             |3.519    |6             |5         |
+|Children   |1970  |275       |109091      |396.7             |3.441    |5             |9         |
+|Children   |1980  |343       |279389      |814.5             |3.528    |4             |4         |
+|Children   |1990  |505       |913338      |1808.6            |3.32     |1             |11        |
+|Children   |2000  |895       |812712      |908.1             |3.458    |2             |7         |
+|Children   |2010  |1452      |313410      |215.8             |3.515    |3             |6         |
+|Children   |2020  |448       |25784       |57.6              |3.34     |10            |10        |
+|Comedy     |1890  |17        |198         |11.6              |2.881    |14            |14        |
+|Comedy     |1900  |93        |575         |6.2               |3.112    |13            |12        |
+|Comedy     |1910  |166       |2186        |13.2              |3.072    |12            |13        |
+|Comedy     |1920  |211       |17095       |81.0              |3.8      |11            |4         |
+|Comedy     |1930  |785       |63886       |81.4              |3.907    |10            |1         |
+|Comedy     |1940  |718       |64646       |90.0              |3.845    |9             |2         |
+|Comedy     |1950  |743       |121922      |164.1             |3.802    |7             |3         |
+|Comedy     |1960  |1047      |229013      |218.7             |3.722    |6             |6         |
+|Comedy     |1970  |1278      |446226      |349.2             |3.746    |5             |5         |
+|Comedy     |1980  |1806      |1558681     |863.1             |3.487    |3             |7         |
+|Comedy     |1990  |2307      |4311767     |1869.0            |3.388    |1             |9         |
+|Comedy     |2000  |4311      |3044258     |706.2             |3.345    |2             |11        |
+|Comedy     |2010  |6790      |1262063     |185.9             |3.484    |4             |8         |
+|Comedy     |2020  |2132      |82866       |38.9              |3.352    |8             |10        |
+|Crime      |1890  |1         |3           |3.0               |3.167    |14            |14        |
+|Crime      |1900  |12        |287         |23.9              |3.237    |12            |12        |
+|Crime      |1910  |13        |137         |10.5              |3.212    |13            |13        |
+|Crime      |1920  |33        |3166        |95.9              |3.759    |11            |6         |
+|Crime      |1930  |242       |19533       |80.7              |3.876    |10            |4         |
+|Crime      |1940  |289       |40962       |141.7             |3.925    |8             |3         |
+|Crime      |1950  |386       |73565       |190.6             |3.974    |7             |2         |
+|Crime      |1960  |379       |103083      |272.0             |3.873    |6             |5         |
+|Crime      |1970  |601       |327839      |545.5             |4.033    |5             |1         |
+|Crime      |1980  |494       |434074      |878.7             |3.537    |4             |10        |
+|Crime      |1990  |728       |2066372     |2838.4            |3.725    |1             |7         |
+|Crime      |2000  |1290      |1668422     |1293.4            |3.622    |2             |9         |
+|Crime      |2010  |1655      |599638      |362.3             |3.626    |3             |8         |
+|Crime      |2020  |566       |35202       |62.2              |3.374    |9             |11        |
+|Documentary|1870  |1         |30          |30.0              |3.25     |15            |11        |
+|Documentary|1880  |10        |131         |13.1              |2.63     |14            |16        |
+|Documentary|1890  |97        |814         |8.4               |2.759    |11            |14        |
+|Documentary|1900  |36        |140         |3.9               |2.7      |13            |15        |
+|Documentary|1910  |6         |14          |2.3               |3.25     |16            |12        |
+|Documentary|1920  |38        |1671        |44.0              |3.771    |8             |3         |
+|Documentary|1930  |28        |1158        |41.4              |3.541    |9             |9         |
+|Documentary|1940  |62        |409         |6.6               |3.116    |12            |13        |
+|Documentary|1950  |75        |1103        |14.7              |3.658    |10            |7         |
+|Documentary|1960  |171       |3954        |23.1              |3.724    |7             |4         |
+|Documentary|1970  |283       |10379       |36.7              |3.714    |6             |5         |
+|Documentary|1980  |296       |32304       |109.1             |3.831    |4             |1         |
+|Documentary|1990  |518       |78268       |151.1             |3.8      |3             |2         |
+|Documentary|2000  |1880      |175950      |93.6              |3.636    |1             |8         |
+|Documentary|2010  |4299      |108586      |25.3              |3.697    |2             |6         |
++-----------+------+----------+------------+------------------+---------+--------------+----------+
+only showing top 100 rows
+
+######## S4 ########
++---------+----+-------+---------------------------------------------+----+-----------+---------+----------+
+|genre    |rank|movieId|title                                        |year|ratingCount|avgRating|minRatings|
++---------+----+-------+---------------------------------------------+----+-----------+---------+----------+
+|Action   |1   |170705 |Band of Brothers                             |2001|2811       |4.427    |500       |
+|Action   |2   |2019   |Seven Samurai (Shichinin no samurai)         |1954|16531      |4.25     |500       |
+|Action   |3   |2959   |Fight Club                                   |1999|77332      |4.229    |500       |
+|Action   |4   |286897 |Spider-Man: Across the Spider-Verse          |2023|1133       |4.207    |500       |
+|Action   |5   |908    |North by Northwest                           |1959|20093      |4.187    |500       |
+|Action   |6   |195159 |Spider-Man: Into the Spider-Verse            |2018|10434      |4.185    |500       |
+|Action   |7   |6016   |City of God (Cidade de Deus)                 |2002|25688      |4.179    |500       |
+|Action   |8   |228099 |Firefly                                      |2002|922        |4.176    |500       |
+|Action   |9   |58559  |Dark Knight, The                             |2008|59334      |4.173    |500       |
+|Action   |10  |3030   |Yojimbo                                      |1961|5053       |4.172    |500       |
+|Adventure|1   |163809 |Over the Garden Wall                         |2013|1397       |4.264    |500       |
+|Adventure|2   |2019   |Seven Samurai (Shichinin no samurai)         |1954|16531      |4.25     |500       |
+|Adventure|3   |5618   |Spirited Away (Sen to Chihiro no kamikakushi)|2001|33333      |4.213    |500       |
+|Adventure|4   |286897 |Spider-Man: Across the Spider-Verse          |2023|1133       |4.207    |500       |
+|Adventure|5   |908    |North by Northwest                           |1959|20093      |4.187    |500       |
+|Adventure|6   |195159 |Spider-Man: Into the Spider-Verse            |2018|10434      |4.185    |500       |
+|Adventure|7   |6016   |City of God (Cidade de Deus)                 |2002|25688      |4.179    |500       |
+|Adventure|8   |228099 |Firefly                                      |2002|922        |4.176    |500       |
+|Adventure|9   |3030   |Yojimbo                                      |1961|5053       |4.172    |500       |
+|Adventure|10  |3000   |Princess Mononoke (Mononoke-hime)            |1997|17730      |4.164    |500       |
+|Animation|1   |163809 |Over the Garden Wall                         |2013|1397       |4.264    |500       |
+|Animation|2   |5618   |Spirited Away (Sen to Chihiro no kamikakushi)|2001|33333      |4.213    |500       |
+|Animation|3   |286897 |Spider-Man: Across the Spider-Verse          |2023|1133       |4.207    |500       |
+|Animation|4   |195159 |Spider-Man: Into the Spider-Verse            |2018|10434      |4.185    |500       |
+|Animation|5   |3000   |Princess Mononoke (Mononoke-hime)            |1997|17730      |4.164    |500       |
+|Animation|6   |5971   |My Neighbor Totoro (Tonari no Totoro)        |1988|13556      |4.162    |500       |
+|Animation|7   |160718 |Piper                                        |2016|1918       |4.154    |500       |
+|Animation|8   |163134 |Your Name.                                   |2016|3764       |4.144    |500       |
+|Animation|9   |1148   |Wallace & Gromit: The Wrong Trousers         |1993|17652      |4.112    |500       |
+|Animation|10  |31658  |Howl's Moving Castle (Hauru no ugoku shiro)  |2004|16009      |4.112    |500       |
++---------+----+-------+---------------------------------------------+----+-----------+---------+----------+
+only showing top 30 rows
+
+######## S5 ########
+Top 15 tags overall:
++----+------------------+-----+--------------+--------+
+|rank|tag               |uses |distinctMovies|sharePct|
++----+------------------+-----+--------------+--------+
+|1   |sci-fi            |11457|791           |0.5728  |
+|2   |atmospheric       |10088|817           |0.5044  |
+|3   |action            |9344 |1157          |0.4672  |
+|4   |comedy            |9275 |2020          |0.4637  |
+|5   |funny             |8088 |1486          |0.4044  |
+|6   |surreal           |7480 |688           |0.374   |
+|7   |visually appealing|7253 |481           |0.3626  |
+|8   |based on a book   |6733 |1672          |0.3366  |
+|9   |twist ending      |6600 |386           |0.33    |
+|10  |romance           |6229 |1700          |0.3114  |
+|11  |dark comedy       |6153 |742           |0.3076  |
+|12  |thought-provoking |6003 |360           |0.3001  |
+|13  |dystopia          |5713 |441           |0.2856  |
+|14  |violence          |5483 |2270          |0.2741  |
+|15  |cinematography    |5429 |757           |0.2714  |
++----+------------------+-----+--------------+--------+
+only showing top 15 rows
+Top 5 tags for Horror and Comedy:
++------+-------------+----+----+--------------+-------+-----+
+|genre |tag          |rank|uses|distinctMovies|share  |lift |
++------+-------------+----+----+--------------+-------+-----+
+|Comedy|comedy       |1   |8360|1751          |0.01576|3.438|
+|Comedy|funny        |2   |6551|1159          |0.01235|2.714|
+|Comedy|dark comedy  |3   |4379|509           |0.00826|2.471|
+|Comedy|quirky       |4   |3589|352           |0.00677|2.448|
+|Comedy|black comedy |5   |3031|434           |0.00571|2.563|
+|Horror|horror       |1   |3888|777           |0.01474|7.038|
+|Horror|atmospheric  |2   |2065|196           |0.00783|1.37 |
+|Horror|zombies      |3   |1581|198           |0.00599|5.914|
+|Horror|suspense     |4   |1433|296           |0.00543|2.276|
+|Horror|serial killer|5   |1429|414           |0.00542|3.763|
++------+-------------+----+----+--------------+-------+-----+
+
+
+######## S6 ########
+[S6] Validation ratings scored: 6395382
+[S6] ALS RMSE: 0.8242
+[S6] Global-average baseline RMSE: 1.0585
+[S6] ALS improves on baseline: True
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/04 21:42:15 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+org.mongodb.spark#mongo-spark-connector_2.13 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-b0db0ee5-5a02-43fb-8b09-32e454c6370e;1.0
+	confs: [default]
+	found org.mongodb.spark#mongo-spark-connector_2.13;10.5.0 in central
+	found org.mongodb#mongodb-driver-sync;5.1.4 in central
+	[5.1.4] org.mongodb#mongodb-driver-sync;[5.1.1,5.1.99)
+	found org.mongodb#bson;5.1.4 in central
+	found org.mongodb#mongodb-driver-core;5.1.4 in central
+	found org.mongodb#bson-record-codec;5.1.4 in central
+:: resolution report :: resolve 1989ms :: artifacts dl 3ms
+	:: modules in use:
+	org.mongodb#bson;5.1.4 from central in [default]
+	org.mongodb#bson-record-codec;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-core;5.1.4 from central in [default]
+	org.mongodb#mongodb-driver-sync;5.1.4 from central in [default]
+	org.mongodb.spark#mongo-spark-connector_2.13;10.5.0 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   5   |   1   |   0   |   0   ||   5   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-b0db0ee5-5a02-43fb-8b09-32e454c6370e
+	confs: [default]
+	0 artifacts copied, 5 already retrieved (0kB/3ms)
+26/12/04 21:42:17 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+  require_minimum_pandas_version()
+
+[Stage 6:>                (0 + 22) / 25][Stage 7:>                 (0 + 0) / 10]
+
+[Stage 6:==>              (4 + 21) / 25][Stage 7:>                 (0 + 1) / 10]
+
+[Stage 6:==========>      (16 + 9) / 25][Stage 7:>                (0 + 10) / 10]
+
+                                                                                
+netlib-blas: JNI_OnLoad: dlopen(libblas.so.3) failed: libblas.so.3: cannot open shared object file: No such file or directory
+
+[Stage 8:>                                                        (0 + 10) / 10]
+
+[Stage 8:>                                                        (0 + 10) / 10]
+
+[Stage 8:=====>                                                    (1 + 9) / 10]
+
+[Stage 8:===========>                                              (2 + 8) / 10]
+
+[Stage 8:=============================>                            (5 + 5) / 10]
+
+[Stage 8:==================================>                       (6 + 4) / 10]
+
+[Stage 8:========================================>                 (7 + 3) / 10]
+
+[Stage 8:==============================================>           (8 + 2) / 10]
+
+[Stage 8:====================================================>     (9 + 1) / 10]
+
+[Stage 10:>                                                       (0 + 22) / 24]
+
+[Stage 10:======================>                                (10 + 14) / 24]
+
+[Stage 10:===================================================>    (22 + 2) / 24]
+
+[Stage 14:>                                                       (0 + 22) / 24]
+
+[Stage 14:==>                                                     (1 + 22) / 24]
+
+[Stage 14:====>                                                   (2 + 22) / 24]
+
+[Stage 14:=========>                                              (4 + 20) / 24]
+
+[Stage 14:=============================>                         (13 + 11) / 24]
+
+[Stage 14:===================================================>    (22 + 2) / 24]
+
+[Stage 19:>                                                         (0 + 1) / 1]
+[S6] Saved recommendations for 200948 user(s).
+
+=== [1/7] Create collections and validators (movienight.setup_db)
+
+=== [2/7] Load MovieLens CSVs into MongoDB (movienight.load_data)
+
+=== [3/7] Build derived fields and users (movienight.build_derived)
+
+=== [4/7] Create indexes (movienight.indexes)
+
+=== [5/7] Prepare Silver Parquet (movienight.spark.silver)
+
+=== [6/7] Run Spark analytics S1-S6 (movienight.spark.run_all)
+
+=== [7/7] Generate recommendations for all known users (movienight.spark.s6_als_model_evaluation)
+
+Pipeline finished.

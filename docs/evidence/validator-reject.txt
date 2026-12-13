@@ -1,0 +1,2 @@
+WriteError
+Document failed validation, full error: {'index': 0, 'code': 121, 'errmsg': 'Document failed validation', 'errInfo': {'failingDocumentId': 999999999, 'details': {'operatorName': '$jsonSchema', 'schemaRulesNotSatisfied': [{'operatorName': 'required', 'specifiedAs': {'required': ['_id', 'ratingCount']}, 'missingProperties': ['ratingCount']}]}}}

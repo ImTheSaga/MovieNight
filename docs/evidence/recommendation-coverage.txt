@@ -1,0 +1,4 @@
+known users: 200,948
+recommendation documents: 200,948
+users without a document: 0
+lists with fewer than 10 items: 0

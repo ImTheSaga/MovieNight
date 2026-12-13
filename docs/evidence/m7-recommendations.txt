@@ -1,0 +1,13 @@
+Recommendations for user 1 (model: als-r10-i5-reg0.1-seed42, generated: 2026-12-04 21:42:22.531000)
+rank  movie ID  title                                             year  predicted rating  
+----  --------  ------------------------------------------------  ----  ------------------
+1     225429    1964: Brazil Between Weapons and Books            2019  6.3588361740112305
+2     225435    Wesley                                            2009  6.3588361740112305
+3     240054    SpongeBob SquarePants: Tide and Seek                    6.208065986633301 
+4     240070    SpongeBob SquarePants: Heroes of Bikini Bottom    2011  6.208065986633301 
+5     270306    WWE: The Triumph and Tragedy of World Class Cham  2007  6.208065986633301 
+6     225425    Pilgrim's Progress - Journey To Heaven            2008  5.722952365875244 
+7     225437    Crazy Bible                                       2018  5.722952365875244 
+8     151989    The Thorn                                         1971  5.402158260345459 
+9     282453    Make People Better                                2022  5.343181610107422 
+10    218079    How the Cossacks Celebrated Wedding               1984  5.147682189941406 

@@ -1,0 +1,19 @@
+id      title                                           year  genres                                      avg    ratings
+------  ----------------------------------------------  ----  ------------------------------------------  -----  -------
+2571    Matrix, The                                     1999  Action|Sci-Fi|Thriller                      4.156  93808  
+6365    Matrix Reloaded, The                            2003  Action|Adventure|Sci-Fi|Thriller|IMAX       3.373  29835  
+6934    Matrix Revolutions, The                         2003  Action|Adventure|Sci-Fi|Thriller|IMAX       3.236  23699  
+263009  The Matrix Resurrections                        2021  Action|Adventure|Sci-Fi                     2.715  1205   
+172255  The Matrix Revisited                            2001  Documentary                                 3.624  153    
+157721  Armitage: Dual Matrix                           2002  Action|Adventure|Animation|Sci-Fi|Thriller  3.389  27     
+179489  The Living Matrix                               2009  Documentary                                 4.5    2      
+181103  Matrix of Evil                                  2003  Documentary                                 3.25   2      
+227534  The Matrix Revolutions Revisited                2004  Documentary                                 4.75   4      
+278564  Armitage III: Poly Matrix                       1996  Animation|Sci-Fi|Thriller                   1.0    4      
+227536  The Matrix Reloaded Revisited                   2004  Documentary                                 4.25   4      
+216897  Sex and the Matrix                              2000  (no genres listed)                          1.0    1      
+238052  A Glitch in the Matrix                          2021  Documentary|Horror|Sci-Fi                   3.023  22     
+132490  Return to Source: The Philosophy of The Matrix  2004  Documentary                                 3.475  20     
+
+Genres : Documentary (7), Sci-Fi (7), Action (5), Thriller (5), Adventure (4), Animation (2)
+Decades: 1990s (2), 2000s (10), 2020s (2)

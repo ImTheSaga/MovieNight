@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <title>MovieNight Admin</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="MovieNight admin home">
+        <span class="brand-mark">M</span>
+        <span><strong>MovieNight</strong><small>ADMIN CONSOLE</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview"><span>01</span> Overview</a>
+        <a class="nav-link" href="#analytics"><span>02</span> Analytics</a>
+        <a class="nav-link" href="#spark"><span>03</span> Spark jobs</a>
+        <a class="nav-link" href="#queries"><span>04</span> Mongo queries</a>
+        <a class="nav-link" href="#activity"><span>05</span> Job activity</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="local-dot"></span>
+        <span>Local-only dashboard</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MOVIENIGHT / OPERATIONS</p>
+          <h1>Admin dashboard</h1>
+          <p class="subheading">Monitor your catalog, explore analytics, and launch project jobs.</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="connectionStatus" class="status-chip pending"><span class="status-dot"></span>Connecting</span>
+          <button id="themeToggle" class="button button-quiet" type="button">Light mode</button>
+          <button id="refreshButton" class="button button-quiet" type="button">Refresh data</button>
+        </div>
+      </header>
+
+      <section id="overview" class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">AT A GLANCE</p><h2>Database overview</h2></div>
+          <p id="lastUpdated" class="muted small">Waiting for MongoDB…</p>
+        </div>
+        <div id="overviewError" class="notice notice-error hidden" role="alert"></div>
+        <div id="metricGrid" class="metric-grid">
+          <article class="metric-card"><span>Movies</span><strong>—</strong><small>Catalog records</small></article>
+          <article class="metric-card"><span>Ratings</span><strong>—</strong><small>User feedback</small></article>
+          <article class="metric-card"><span>Tags</span><strong>—</strong><small>Community labels</small></article>
+          <article class="metric-card"><span>Users</span><strong>—</strong><small>Registered profiles</small></article>
+          <article class="metric-card"><span>Watchlists</span><strong>—</strong><small>Saved movie picks</small></article>
+          <article class="metric-card"><span>Recommendations</span><strong>—</strong><small>ALS user lists</small></article>
+        </div>
+        <div class="silver-status">
+          <div><span class="status-icon">▦</span><div><strong>Silver Parquet</strong><small>Prepared datasets for Spark analytics</small></div></div>
+          <div id="silverBadges" class="badge-row"><span class="badge badge-muted">Checking…</span></div>
+        </div>
+      </section>
+
+      <section id="analytics" class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">GOLD LAYER</p><h2>Analytics</h2></div>
+          <label class="filter-control">Decade trend genre
+            <select id="genreFilter"><option value="">All genres</option></select>
+          </label>
+        </div>
+        <div id="analyticsError" class="notice notice-error hidden" role="alert"></div>
+        <div class="analytics-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">S2</p><h3 id="genreFinding">Rating volume by genre</h3></div><span class="panel-icon">↗</span></div>
+            <div id="genreChart" class="bar-chart" aria-label="Rating volume by genre"></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">S3</p><h3 id="decadeFinding">Ratings across decades</h3></div><span class="panel-icon">⌁</span></div>
+            <div id="decadeChart" class="bar-chart" aria-label="Rating totals by decade"></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">S1</p><h3 id="movieFinding">Most-rated movies</h3></div><span class="panel-icon">★</span></div>
+            <div id="movieChart" class="bar-chart" aria-label="Most-rated movies"></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">S5</p><h3 id="tagFinding">Popular tags</h3></div><span class="panel-icon">#</span></div>
+            <div id="tagChart" class="bar-chart" aria-label="Popular movie tags"></div>
+          </article>
+        </div>
+        <div class="lower-grid">
+          <article class="panel table-panel">
+            <div class="panel-heading"><div><p class="eyebrow">S4</p><h3>Top movies by genre</h3></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Genre</th><th>Rank</th><th>Movie</th><th>Year</th><th>Avg.</th><th>Ratings</th></tr></thead>
+                <tbody id="topMoviesTable"><tr><td colspan="6" class="empty-cell">Analytics will appear after Spark jobs run.</td></tr></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel model-panel">
+            <div class="panel-heading"><div><p class="eyebrow">S6</p><h3>ALS model evaluation</h3></div><span class="panel-icon">◎</span></div>
+            <div id="alsSummary" class="model-summary"><p class="empty-cell">Run S6 to see the latest model metrics.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="spark" class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">COMPUTE</p><h2>Run Spark jobs</h2></div>
+          <span class="muted small">Runs one job at a time; analytics require Silver datasets.</span>
+        </div>
+        <div class="notice notice-info">Run all executes S1–S6, including a fresh ALS training and evaluation. Use the individual job buttons to run just one analysis.</div>
+        <div class="spark-grid">
+          <article class="spark-card">
+            <span class="job-number">SILVER</span>
+            <h3>Prepare Silver datasets</h3>
+            <p>Rebuild Silver Parquet and quarantine datasets from MongoDB, overwriting existing outputs.</p>
+            <button class="button button-outline" type="button" data-spark="silver">Prepare Silver</button>
+          </article>
+          <article class="spark-card spark-card-featured">
+            <div class="spark-card-top"><span class="spark-symbol">Σ</span><span class="badge badge-accent">FULL PIPELINE</span></div>
+            <h3>Run all analytics</h3>
+            <p>Execute S1 through S6 sequentially and refresh the Gold collections.</p>
+            <button class="button button-primary" type="button" data-spark="all">Run S1–S6</button>
+          </article>
+          <article class="spark-card"><span class="job-number">S1</span><h3>Popularity vs. rating</h3><p>Ranks movies and measures overlap/correlation.</p><button class="button button-outline" type="button" data-spark="s1">Run S1</button></article>
+          <article class="spark-card"><span class="job-number">S2</span><h3>Genre analysis</h3><p>Compares rating volume and average rating.</p><button class="button button-outline" type="button" data-spark="s2">Run S2</button></article>
+          <article class="spark-card"><span class="job-number">S3</span><h3>Decade trends</h3><p>Explores genre performance across decades.</p><button class="button button-outline" type="button" data-spark="s3">Run S3</button></article>
+          <article class="spark-card"><span class="job-number">S4</span><h3>Top movies by genre</h3><p>Ranks highly rated titles with the rating threshold.</p><button class="button button-outline" type="button" data-spark="s4">Run S4</button></article>
+          <article class="spark-card"><span class="job-number">S5</span><h3>Tag analysis</h3><p>Finds popular and genre-distinctive tags.</p><button class="button button-outline" type="button" data-spark="s5">Run S5</button></article>
+          <article class="spark-card"><span class="job-number">S6</span><h3>ALS evaluation</h3><p>Trains the model, scores validation data, and saves it.</p><button class="button button-outline" type="button" data-spark="s6" data-mode="evaluate">Train &amp; evaluate</button></article>
+          <article class="spark-card"><span class="job-number">S6</span><h3>Recommendations</h3><p>Load the saved ALS model to generate recommendation lists.</p>
+            <label class="inline-input">User ID <input id="recommendUserId" type="number" min="1" value="1"></label>
+            <div class="button-row">
+              <button class="button button-outline" type="button" data-spark="s6" data-mode="saved_user">For user</button>
+              <button class="button button-outline" type="button" data-spark="s6" data-mode="saved_all">All users</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="queries" class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">MONGODB</p><h2>Run a query</h2></div>
+          <span class="muted small">Choose a query, set its parameters, and review its output below.</span>
+        </div>
+        <div class="query-layout">
+          <article class="panel query-panel">
+            <label class="field-label" for="querySelect">Query</label>
+            <select id="querySelect">
+              <option value="m1">M1 · Search movies</option>
+              <option value="m2">M2 · Most popular movies</option>
+              <option value="m3">M3 · Top rated movies</option>
+              <option value="m4">M4 · Movie rating statistics</option>
+              <option value="m5">M5 · Average rating by genre</option>
+              <option value="m6">M6 · User rating history</option>
+              <option value="m7">M7 · User recommendations</option>
+              <option value="m8">M8 · Watchlist management</option>
+            </select>
+            <p id="queryDescription" class="muted small"></p>
+            <div id="queryFields" class="form-grid"></div>
+            <div class="query-footer">
+              <span id="queryWarning" class="muted tiny"></span>
+              <button id="runQueryButton" class="button button-primary" type="button">Run query</button>
+            </div>
+          </article>
+          <article class="panel query-guide">
+            <p class="eyebrow">QUICK NOTES</p>
+            <h3>Safe, local execution</h3>
+            <ul>
+              <li>Queries run through the project’s existing Python modules.</li>
+              <li>Only one operation runs at a time.</li>
+              <li>M8 add, update, and remove actions change watchlist data.</li>
+              <li>Run the Silver preparation job after changing source data.</li>
+            </ul>
+            <div class="guide-foot"><span class="local-dot"></span> Bound to 127.0.0.1 only</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="activity" class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">LIVE OUTPUT</p><h2>Job activity</h2></div><span id="jobStatus" class="status-chip idle"><span class="status-dot"></span>Idle</span></div>
+        <article class="panel activity-panel">
+          <div class="activity-header">
+            <div><h3 id="jobLabel">No job selected</h3><p id="jobMeta" class="muted small">Start a Spark job or Mongo query to view its output.</p></div>
+            <button id="clearLogButton" class="button button-quiet" type="button">Clear view</button>
+          </div>
+          <div id="sparkWrites" class="spark-writes hidden" aria-live="polite">
+            <h4>Records written</h4>
+            <ul id="sparkWritesList"></ul>
+          </div>
+          <h4 id="sparkOutputLabel" class="spark-output-label hidden"></h4>
+          <pre id="jobLog" class="job-log" aria-live="polite">Ready.</pre>
+          <div id="sparkError" class="spark-error hidden" role="alert">
+            <strong>Spark job failed</strong>
+            <p id="sparkErrorSummary"></p>
+            <details>
+              <summary>Show full details</summary>
+              <pre id="sparkErrorDetails" class="job-log"></pre>
+            </details>
+          </div>
+          <div id="queryOutput" class="hidden" aria-live="polite">
+            <p id="queryMessage" class="query-result-message hidden"></p>
+            <div id="queryTableWrap" class="table-wrap query-result-table hidden">
+              <table>
+                <thead id="queryTableHead"></thead>
+                <tbody id="queryTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+        <div class="recent-jobs">
+          <h3>Recent jobs</h3>
+          <div id="recentJobs" class="recent-job-list"><span class="muted small">No jobs yet.</span></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>MovieNight Admin</span><span>Local analytics console · MongoDB + Spark</span></footer>
+    </main>
+  </div>
+</body>
+</html>

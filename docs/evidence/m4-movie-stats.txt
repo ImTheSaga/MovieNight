@@ -1,0 +1,3 @@
+movie ID  title      year  average rating  total ratings
+--------  ---------  ----  --------------  -------------
+1         Toy Story  1995  3.897           68997        

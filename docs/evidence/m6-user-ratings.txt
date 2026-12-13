@@ -1,0 +1,23 @@
+user 1: 141 ratings (showing 20)
+id    title                                          year  my   avg    rated on    genres                                   
+----  ---------------------------------------------  ----  ---  -----  ----------  -----------------------------------------
+2020  Dangerous Liaisons                             1988  5.0  3.879  1999-12-03  Drama|Romance                            
+926   All About Eve                                  1950  5.0  4.161  1999-12-03  Drama                                    
+2329  American History X                             1998  5.0  4.13   1999-12-03  Crime|Drama                              
+307   Three Colors: Blue (Trois couleurs: Bleu)      1993  5.0  3.982  1999-12-03  Drama                                    
+2313  Elephant Man, The                              1980  5.0  3.913  1999-12-03  Drama                                    
+1056  Jude                                           1996  5.0  3.461  1999-12-03  Drama                                    
+1228  Raging Bull                                    1980  5.0  4.038  1999-12-03  Drama                                    
+1693  Amistad                                        1997  5.0  3.573  1999-12-03  Drama|Mystery                            
+1041  Secrets & Lies                                 1996  5.0  4.047  1999-12-03  Drama                                    
+2520  Airport                                        1970  5.0  3.068  1999-12-03  Drama                                    
+923   Citizen Kane                                   1941  5.0  4.071  1999-12-03  Drama|Mystery                            
+908   North by Northwest                             1959  5.0  4.187  1999-12-03  Action|Adventure|Mystery|Romance|Thriller
+1721  Titanic                                        1997  5.0  3.402  1999-12-03  Drama|Romance                            
+1247  Graduate, The                                  1967  5.0  4.021  1999-12-03  Comedy|Drama|Romance                     
+1221  Godfather: Part II, The                        1974  5.0  4.264  1999-12-03  Crime|Drama                              
+1213  Goodfellas                                     1990  5.0  4.188  1999-12-03  Crime|Drama                              
+30    Shanghai Triad (Yao a yao yao dao waipo qiao)  1995  5.0  3.63   1999-12-03  Crime|Drama                              
+1263  Deer Hunter, The                               1978  5.0  3.976  1999-12-03  Drama|War                                
+2025  Lolita                                         1997  5.0  3.48   1999-12-03  Drama|Romance                            
+1719  Sweet Hereafter, The                           1997  5.0  3.976  1999-12-03  Drama                                    

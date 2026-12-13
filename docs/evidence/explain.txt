@@ -1,0 +1,63 @@
+
+=== M1 text + genre + year range (indexed)
+  plan stages     : PROJECTION_DEFAULT > SORT > FETCH > TEXT_MATCH[title_text] > TEXT_OR > IXSCAN[title_text]
+  nReturned       : 5
+  keysExamined    : 14
+  docsExamined    : 28
+  executionTimeMs : 0
+
+=== M1 genres + year + min ratings (indexed)
+  plan stages     : PROJECTION_SIMPLE > SORT > FETCH > IXSCAN[genres_year]
+  nReturned       : 20
+  keysExamined    : 96
+  docsExamined    : 96
+  executionTimeMs : 4
+
+=== M1 same query, forced COLLSCAN
+  plan stages     : PROJECTION_SIMPLE > SORT > COLLSCAN
+  nReturned       : 20
+  keysExamined    : 0
+  docsExamined    : 87585
+  executionTimeMs : 40
+
+=== M3 top rated, min 1000 ratings (indexed)
+  plan stages     : LIMIT > FETCH > IXSCAN[avg_count]
+  nReturned       : 20
+  keysExamined    : 3171
+  docsExamined    : 3171
+  executionTimeMs : 7
+
+=== M3 same query, forced COLLSCAN
+  plan stages     : SORT > COLLSCAN
+  nReturned       : 20
+  keysExamined    : 0
+  docsExamined    : 87585
+  executionTimeMs : 28
+
+=== M3 top rated Drama (indexed)
+  plan stages     : LIMIT > FETCH > IXSCAN[genres_avg_count]
+  nReturned       : 20
+  keysExamined    : 44
+  docsExamined    : 20
+  executionTimeMs : 1
+
+=== M6 ratings of user 1 (user_movie_unique index)
+  plan stages     : PROJECTION_SIMPLE > SORT > FETCH > IXSCAN[user_movie_unique]
+  nReturned       : 20
+  keysExamined    : 141
+  docsExamined    : 141
+  executionTimeMs : 1
+
+=== M6 same query, forced COLLSCAN
+  plan stages     : PROJECTION_SIMPLE > SORT > COLLSCAN
+  nReturned       : 20
+  keysExamined    : 0
+  docsExamined    : 32000204
+  executionTimeMs : 14700
+
+=== M8 watchlist of user 1
+  plan stages     : LIMIT > PROJECTION_SIMPLE > FETCH > IXSCAN[user_added]
+  nReturned       : 0
+  keysExamined    : 0
+  docsExamined    : 0
+  executionTimeMs : 0

@@ -1,0 +1,1565 @@
+{
+  "sourceDatabase": "movienight",
+  "studyDatabase": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39",
+  "createdAt": {
+    "$date": "2026-12-06T15:59:25.302Z"
+  },
+  "indexes": {
+    "movies": [
+      {
+        "name": "genres_year",
+        "key": {
+          "genres": 1,
+          "year": 1
+        }
+      },
+      {
+        "name": "avg_count",
+        "key": {
+          "stats.avgRating": -1,
+          "stats.ratingCount": -1
+        }
+      }
+    ],
+    "ratings": [
+      {
+        "name": "user_movie_unique",
+        "unique": true,
+        "key": {
+          "userId": 1,
+          "movieId": 1
+        }
+      }
+    ]
+  },
+  "queries": [
+    {
+      "label": "M1 genres + year + min ratings",
+      "command": {
+        "find": "movies",
+        "filter": {
+          "genres": {
+            "$all": [
+              "Comedy",
+              "Romance"
+            ]
+          },
+          "year": 1995,
+          "stats.ratingCount": {
+            "$gte": 100
+          }
+        },
+        "projection": {
+          "title": 1,
+          "year": 1,
+          "genres": 1,
+          "stats": 1
+        },
+        "sort": {
+          "stats.avgRating": -1,
+          "stats.ratingCount": -1
+        },
+        "limit": 20
+      },
+      "before": {
+        "explainVersion": "1",
+        "queryPlanner": {
+          "namespace": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39.movies",
+          "parsedQuery": {
+            "$and": [
+              {
+                "genres": {
+                  "$eq": "Comedy"
+                }
+              },
+              {
+                "genres": {
+                  "$eq": "Romance"
+                }
+              },
+              {
+                "year": {
+                  "$eq": 1995
+                }
+              },
+              {
+                "stats.ratingCount": {
+                  "$gte": 100
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "77B19817",
+          "planCacheShapeHash": "77B19817",
+          "planCacheKey": "2CDCD51B",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "title": 1,
+              "year": 1,
+              "genres": 1,
+              "stats": 1
+            },
+            "inputStage": {
+              "stage": "SORT",
+              "sortPattern": {
+                "stats.avgRating": -1,
+                "stats.ratingCount": -1
+              },
+              "memLimit": 104857600,
+              "limitAmount": 20,
+              "type": "simple",
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "filter": {
+                  "$and": [
+                    {
+                      "genres": {
+                        "$eq": "Comedy"
+                      }
+                    },
+                    {
+                      "genres": {
+                        "$eq": "Romance"
+                      }
+                    },
+                    {
+                      "year": {
+                        "$eq": 1995
+                      }
+                    },
+                    {
+                      "stats.ratingCount": {
+                        "$gte": 100
+                      }
+                    }
+                  ]
+                },
+                "direction": "forward"
+              }
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 20,
+          "executionTimeMillis": 74,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 87585,
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 66,
+            "works": 87607,
+            "advanced": 20,
+            "needTime": 87586,
+            "needYield": 0,
+            "saveState": 3,
+            "restoreState": 3,
+            "isEOF": 1,
+            "transformBy": {
+              "title": 1,
+              "year": 1,
+              "genres": 1,
+              "stats": 1
+            },
+            "inputStage": {
+              "stage": "SORT",
+              "nReturned": 20,
+              "executionTimeMillisEstimate": 66,
+              "works": 87607,
+              "advanced": 20,
+              "needTime": 87586,
+              "needYield": 0,
+              "saveState": 3,
+              "restoreState": 3,
+              "isEOF": 1,
+              "sortPattern": {
+                "stats.avgRating": -1,
+                "stats.ratingCount": -1
+              },
+              "memLimit": 104857600,
+              "limitAmount": 20,
+              "type": "simple",
+              "totalDataSizeSorted": 8075,
+              "usedDisk": false,
+              "spills": 0,
+              "spilledDataStorageSize": 0,
+              "inputStage": {
+                "stage": "COLLSCAN",
+                "filter": {
+                  "$and": [
+                    {
+                      "genres": {
+                        "$eq": "Comedy"
+                      }
+                    },
+                    {
+                      "genres": {
+                        "$eq": "Romance"
+                      }
+                    },
+                    {
+                      "year": {
+                        "$eq": 1995
+                      }
+                    },
+                    {
+                      "stats.ratingCount": {
+                        "$gte": 100
+                      }
+                    }
+                  ]
+                },
+                "nReturned": 25,
+                "executionTimeMillisEstimate": 66,
+                "works": 87586,
+                "advanced": 25,
+                "needTime": 87560,
+                "needYield": 0,
+                "saveState": 3,
+                "restoreState": 3,
+                "isEOF": 1,
+                "direction": "forward",
+                "docsExamined": 87585
+              }
+            }
+          }
+        },
+        "queryShapeHash": "DD8349456AC624A038FB66E99AC5364150D725A858AED5369E046822E022C756",
+        "command": {
+          "find": "movies",
+          "filter": {
+            "genres": {
+              "$all": [
+                "Comedy",
+                "Romance"
+              ]
+            },
+            "year": 1995,
+            "stats.ratingCount": {
+              "$gte": 100
+            }
+          },
+          "projection": {
+            "title": 1,
+            "year": 1,
+            "genres": 1,
+            "stats": 1
+          },
+          "sort": {
+            "stats.avgRating": -1,
+            "stats.ratingCount": -1
+          },
+          "limit": 20,
+          "$db": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39"
+        },
+        "serverInfo": {
+          "host": "0261ae100127",
+          "port": 27017,
+          "version": "8.0.38",
+          "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "trySbeRestricted",
+          "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+        },
+        "ok": 1.0
+      },
+      "after": {
+        "explainVersion": "1",
+        "queryPlanner": {
+          "namespace": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39.movies",
+          "parsedQuery": {
+            "$and": [
+              {
+                "genres": {
+                  "$eq": "Comedy"
+                }
+              },
+              {
+                "genres": {
+                  "$eq": "Romance"
+                }
+              },
+              {
+                "year": {
+                  "$eq": 1995
+                }
+              },
+              {
+                "stats.ratingCount": {
+                  "$gte": 100
+                }
+              }
+            ]
+          },
+          "indexFilterSet": false,
+          "queryHash": "77B19817",
+          "planCacheShapeHash": "77B19817",
+          "planCacheKey": "F029CEE3",
+          "optimizationTimeMillis": 3,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "transformBy": {
+              "title": 1,
+              "year": 1,
+              "genres": 1,
+              "stats": 1
+            },
+            "inputStage": {
+              "stage": "SORT",
+              "sortPattern": {
+                "stats.avgRating": -1,
+                "stats.ratingCount": -1
+              },
+              "memLimit": 104857600,
+              "limitAmount": 20,
+              "type": "simple",
+              "inputStage": {
+                "stage": "FETCH",
+                "filter": {
+                  "$and": [
+                    {
+                      "genres": {
+                        "$eq": "Comedy"
+                      }
+                    },
+                    {
+                      "stats.ratingCount": {
+                        "$gte": 100
+                      }
+                    }
+                  ]
+                },
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "keyPattern": {
+                    "genres": 1,
+                    "year": 1
+                  },
+                  "indexName": "genres_year",
+                  "isMultiKey": true,
+                  "multiKeyPaths": {
+                    "genres": [
+                      "genres"
+                    ],
+                    "year": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "genres": [
+                      "[\"Romance\", \"Romance\"]"
+                    ],
+                    "year": [
+                      "[1995, 1995]"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "rejectedPlans": [
+            {
+              "isCached": false,
+              "stage": "PROJECTION_SIMPLE",
+              "transformBy": {
+                "title": 1,
+                "year": 1,
+                "genres": 1,
+                "stats": 1
+              },
+              "inputStage": {
+                "stage": "SORT",
+                "sortPattern": {
+                  "stats.avgRating": -1,
+                  "stats.ratingCount": -1
+                },
+                "memLimit": 104857600,
+                "limitAmount": 20,
+                "type": "simple",
+                "inputStage": {
+                  "stage": "FETCH",
+                  "filter": {
+                    "$and": [
+                      {
+                        "genres": {
+                          "$eq": "Romance"
+                        }
+                      },
+                      {
+                        "stats.ratingCount": {
+                          "$gte": 100
+                        }
+                      }
+                    ]
+                  },
+                  "inputStage": {
+                    "stage": "IXSCAN",
+                    "keyPattern": {
+                      "genres": 1,
+                      "year": 1
+                    },
+                    "indexName": "genres_year",
+                    "isMultiKey": true,
+                    "multiKeyPaths": {
+                      "genres": [
+                        "genres"
+                      ],
+                      "year": []
+                    },
+                    "isUnique": false,
+                    "isSparse": false,
+                    "isPartial": false,
+                    "indexVersion": 2,
+                    "direction": "forward",
+                    "indexBounds": {
+                      "genres": [
+                        "[\"Comedy\", \"Comedy\"]"
+                      ],
+                      "year": [
+                        "[1995, 1995]"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "isCached": false,
+              "stage": "LIMIT",
+              "limitAmount": 20,
+              "inputStage": {
+                "stage": "PROJECTION_SIMPLE",
+                "transformBy": {
+                  "title": 1,
+                  "year": 1,
+                  "genres": 1,
+                  "stats": 1
+                },
+                "inputStage": {
+                  "stage": "FETCH",
+                  "filter": {
+                    "$and": [
+                      {
+                        "genres": {
+                          "$eq": "Comedy"
+                        }
+                      },
+                      {
+                        "genres": {
+                          "$eq": "Romance"
+                        }
+                      },
+                      {
+                        "year": {
+                          "$eq": 1995
+                        }
+                      },
+                      {
+                        "stats.ratingCount": {
+                          "$gte": 100
+                        }
+                      }
+                    ]
+                  },
+                  "inputStage": {
+                    "stage": "IXSCAN",
+                    "keyPattern": {
+                      "stats.avgRating": -1,
+                      "stats.ratingCount": -1
+                    },
+                    "indexName": "avg_count",
+                    "isMultiKey": false,
+                    "multiKeyPaths": {
+                      "stats.avgRating": [],
+                      "stats.ratingCount": []
+                    },
+                    "isUnique": false,
+                    "isSparse": false,
+                    "isPartial": false,
+                    "indexVersion": 2,
+                    "direction": "forward",
+                    "indexBounds": {
+                      "stats.avgRating": [
+                        "[MaxKey, MinKey]"
+                      ],
+                      "stats.ratingCount": [
+                        "[MaxKey, MinKey]"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 20,
+          "executionTimeMillis": 3,
+          "totalKeysExamined": 96,
+          "totalDocsExamined": 96,
+          "executionStages": {
+            "isCached": false,
+            "stage": "PROJECTION_SIMPLE",
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 0,
+            "works": 118,
+            "advanced": 20,
+            "needTime": 97,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "transformBy": {
+              "title": 1,
+              "year": 1,
+              "genres": 1,
+              "stats": 1
+            },
+            "inputStage": {
+              "stage": "SORT",
+              "nReturned": 20,
+              "executionTimeMillisEstimate": 0,
+              "works": 118,
+              "advanced": 20,
+              "needTime": 97,
+              "needYield": 0,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 1,
+              "sortPattern": {
+                "stats.avgRating": -1,
+                "stats.ratingCount": -1
+              },
+              "memLimit": 104857600,
+              "limitAmount": 20,
+              "type": "simple",
+              "totalDataSizeSorted": 8075,
+              "usedDisk": false,
+              "spills": 0,
+              "spilledDataStorageSize": 0,
+              "inputStage": {
+                "stage": "FETCH",
+                "filter": {
+                  "$and": [
+                    {
+                      "genres": {
+                        "$eq": "Comedy"
+                      }
+                    },
+                    {
+                      "stats.ratingCount": {
+                        "$gte": 100
+                      }
+                    }
+                  ]
+                },
+                "nReturned": 25,
+                "executionTimeMillisEstimate": 0,
+                "works": 97,
+                "advanced": 25,
+                "needTime": 71,
+                "needYield": 0,
+                "saveState": 0,
+                "restoreState": 0,
+                "isEOF": 1,
+                "docsExamined": 96,
+                "alreadyHasObj": 0,
+                "inputStage": {
+                  "stage": "IXSCAN",
+                  "nReturned": 96,
+                  "executionTimeMillisEstimate": 0,
+                  "works": 97,
+                  "advanced": 96,
+                  "needTime": 0,
+                  "needYield": 0,
+                  "saveState": 0,
+                  "restoreState": 0,
+                  "isEOF": 1,
+                  "keyPattern": {
+                    "genres": 1,
+                    "year": 1
+                  },
+                  "indexName": "genres_year",
+                  "isMultiKey": true,
+                  "multiKeyPaths": {
+                    "genres": [
+                      "genres"
+                    ],
+                    "year": []
+                  },
+                  "isUnique": false,
+                  "isSparse": false,
+                  "isPartial": false,
+                  "indexVersion": 2,
+                  "direction": "forward",
+                  "indexBounds": {
+                    "genres": [
+                      "[\"Romance\", \"Romance\"]"
+                    ],
+                    "year": [
+                      "[1995, 1995]"
+                    ]
+                  },
+                  "keysExamined": 96,
+                  "seeks": 1,
+                  "dupsTested": 96,
+                  "dupsDropped": 0
+                }
+              }
+            }
+          }
+        },
+        "queryShapeHash": "DD8349456AC624A038FB66E99AC5364150D725A858AED5369E046822E022C756",
+        "command": {
+          "find": "movies",
+          "filter": {
+            "genres": {
+              "$all": [
+                "Comedy",
+                "Romance"
+              ]
+            },
+            "year": 1995,
+            "stats.ratingCount": {
+              "$gte": 100
+            }
+          },
+          "projection": {
+            "title": 1,
+            "year": 1,
+            "genres": 1,
+            "stats": 1
+          },
+          "sort": {
+            "stats.avgRating": -1,
+            "stats.ratingCount": -1
+          },
+          "limit": 20,
+          "$db": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39"
+        },
+        "serverInfo": {
+          "host": "0261ae100127",
+          "port": 27017,
+          "version": "8.0.38",
+          "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "trySbeRestricted",
+          "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+        },
+        "ok": 1.0
+      }
+    },
+    {
+      "label": "M3 top rated, min 1000 ratings",
+      "command": {
+        "find": "movies",
+        "filter": {
+          "stats.ratingCount": {
+            "$gte": 1000
+          }
+        },
+        "sort": {
+          "stats.avgRating": -1,
+          "stats.ratingCount": -1
+        },
+        "limit": 20
+      },
+      "before": {
+        "explainVersion": "1",
+        "queryPlanner": {
+          "namespace": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39.movies",
+          "parsedQuery": {
+            "stats.ratingCount": {
+              "$gte": 1000
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "01A0D5FE",
+          "planCacheShapeHash": "01A0D5FE",
+          "planCacheKey": "414DD83E",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "SORT",
+            "sortPattern": {
+              "stats.avgRating": -1,
+              "stats.ratingCount": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "stats.ratingCount": {
+                  "$gte": 1000
+                }
+              },
+              "direction": "forward"
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 20,
+          "executionTimeMillis": 51,
+          "totalKeysExamined": 0,
+          "totalDocsExamined": 87585,
+          "executionStages": {
+            "isCached": false,
+            "stage": "SORT",
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 50,
+            "works": 87607,
+            "advanced": 20,
+            "needTime": 87586,
+            "needYield": 0,
+            "saveState": 2,
+            "restoreState": 2,
+            "isEOF": 1,
+            "sortPattern": {
+              "stats.avgRating": -1,
+              "stats.ratingCount": -1
+            },
+            "memLimit": 104857600,
+            "limitAmount": 20,
+            "type": "simple",
+            "totalDataSizeSorted": 7795,
+            "usedDisk": false,
+            "spills": 0,
+            "spilledDataStorageSize": 0,
+            "inputStage": {
+              "stage": "COLLSCAN",
+              "filter": {
+                "stats.ratingCount": {
+                  "$gte": 1000
+                }
+              },
+              "nReturned": 4397,
+              "executionTimeMillisEstimate": 40,
+              "works": 87586,
+              "advanced": 4397,
+              "needTime": 83188,
+              "needYield": 0,
+              "saveState": 2,
+              "restoreState": 2,
+              "isEOF": 1,
+              "direction": "forward",
+              "docsExamined": 87585
+            }
+          }
+        },
+        "queryShapeHash": "38032B3AA1F661FADED220570EED9057884705E2D384FD8F045E889D4725B573",
+        "command": {
+          "find": "movies",
+          "filter": {
+            "stats.ratingCount": {
+              "$gte": 1000
+            }
+          },
+          "sort": {
+            "stats.avgRating": -1,
+            "stats.ratingCount": -1
+          },
+          "limit": 20,
+          "$db": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39"
+        },
+        "serverInfo": {
+          "host": "0261ae100127",
+          "port": 27017,
+          "version": "8.0.38",
+          "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "trySbeRestricted",
+          "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+        },
+        "ok": 1.0
+      },
+      "after": {
+        "explainVersion": "1",
+        "queryPlanner": {
+          "namespace": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39.movies",
+          "parsedQuery": {
+            "stats.ratingCount": {
+              "$gte": 1000
+            }
+          },
+          "indexFilterSet": false,
+          "queryHash": "01A0D5FE",
+          "planCacheShapeHash": "01A0D5FE",
+          "planCacheKey": "ED9E706B",
+          "optimizationTimeMillis": 0,
+          "maxIndexedOrSolutionsReached": false,
+          "maxIndexedAndSolutionsReached": false,
+          "maxScansToExplodeReached": false,
+          "prunedSimilarIndexes": false,
+          "winningPlan": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "filter": {
+                "stats.ratingCount": {
+                  "$gte": 1000
+                }
+              },
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "stats.avgRating": -1,
+                  "stats.ratingCount": -1
+                },
+                "indexName": "avg_count",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "stats.avgRating": [],
+                  "stats.ratingCount": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "stats.avgRating": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "stats.ratingCount": [
+                    "[MaxKey, MinKey]"
+                  ]
+                }
+              }
+            }
+          },
+          "rejectedPlans": []
+        },
+        "executionStats": {
+          "executionSuccess": true,
+          "nReturned": 20,
+          "executionTimeMillis": 6,
+          "totalKeysExamined": 3171,
+          "totalDocsExamined": 3171,
+          "executionStages": {
+            "isCached": false,
+            "stage": "LIMIT",
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 6,
+            "works": 3172,
+            "advanced": 20,
+            "needTime": 3151,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "limitAmount": 20,
+            "inputStage": {
+              "stage": "FETCH",
+              "filter": {
+                "stats.ratingCount": {
+                  "$gte": 1000
+                }
+              },
+              "nReturned": 20,
+              "executionTimeMillisEstimate": 6,
+              "works": 3171,
+              "advanced": 20,
+              "needTime": 3151,
+              "needYield": 0,
+              "saveState": 0,
+              "restoreState": 0,
+              "isEOF": 0,
+              "docsExamined": 3171,
+              "alreadyHasObj": 0,
+              "inputStage": {
+                "stage": "IXSCAN",
+                "nReturned": 3171,
+                "executionTimeMillisEstimate": 0,
+                "works": 3171,
+                "advanced": 3171,
+                "needTime": 0,
+                "needYield": 0,
+                "saveState": 0,
+                "restoreState": 0,
+                "isEOF": 0,
+                "keyPattern": {
+                  "stats.avgRating": -1,
+                  "stats.ratingCount": -1
+                },
+                "indexName": "avg_count",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "stats.avgRating": [],
+                  "stats.ratingCount": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "stats.avgRating": [
+                    "[MaxKey, MinKey]"
+                  ],
+                  "stats.ratingCount": [
+                    "[MaxKey, MinKey]"
+                  ]
+                },
+                "keysExamined": 3171,
+                "seeks": 1,
+                "dupsTested": 0,
+                "dupsDropped": 0
+              }
+            }
+          }
+        },
+        "queryShapeHash": "38032B3AA1F661FADED220570EED9057884705E2D384FD8F045E889D4725B573",
+        "command": {
+          "find": "movies",
+          "filter": {
+            "stats.ratingCount": {
+              "$gte": 1000
+            }
+          },
+          "sort": {
+            "stats.avgRating": -1,
+            "stats.ratingCount": -1
+          },
+          "limit": 20,
+          "$db": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39"
+        },
+        "serverInfo": {
+          "host": "0261ae100127",
+          "port": 27017,
+          "version": "8.0.38",
+          "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "trySbeRestricted",
+          "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+        },
+        "ok": 1.0
+      }
+    },
+    {
+      "label": "M6 ratings of user 1",
+      "command": {
+        "aggregate": "ratings",
+        "pipeline": [
+          {
+            "$match": {
+              "userId": 1
+            }
+          },
+          {
+            "$sort": {
+              "timestamp": -1,
+              "movieId": 1
+            }
+          },
+          {
+            "$skip": 0
+          },
+          {
+            "$limit": 20
+          },
+          {
+            "$lookup": {
+              "from": "movies",
+              "localField": "movieId",
+              "foreignField": "_id",
+              "as": "movie"
+            }
+          },
+          {
+            "$unwind": "$movie"
+          },
+          {
+            "$project": {
+              "_id": 0,
+              "movieId": 1,
+              "rating": 1,
+              "ratedAt": "$timestamp",
+              "title": "$movie.title",
+              "year": "$movie.year",
+              "genres": "$movie.genres",
+              "avgRating": "$movie.stats.avgRating",
+              "ratingCount": "$movie.stats.ratingCount"
+            }
+          }
+        ],
+        "cursor": {}
+      },
+      "before": {
+        "explainVersion": "1",
+        "stages": [
+          {
+            "$cursor": {
+              "queryPlanner": {
+                "namespace": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39.ratings",
+                "parsedQuery": {
+                  "userId": {
+                    "$eq": 1
+                  }
+                },
+                "indexFilterSet": false,
+                "queryHash": "35578BD3",
+                "planCacheShapeHash": "35578BD3",
+                "planCacheKey": "BC263C2F",
+                "optimizationTimeMillis": 0,
+                "maxIndexedOrSolutionsReached": false,
+                "maxIndexedAndSolutionsReached": false,
+                "maxScansToExplodeReached": false,
+                "prunedSimilarIndexes": false,
+                "winningPlan": {
+                  "isCached": false,
+                  "stage": "PROJECTION_SIMPLE",
+                  "transformBy": {
+                    "movieId": 1,
+                    "rating": 1,
+                    "timestamp": 1,
+                    "_id": 0
+                  },
+                  "inputStage": {
+                    "stage": "SORT",
+                    "sortPattern": {
+                      "timestamp": -1,
+                      "movieId": 1
+                    },
+                    "memLimit": 104857600,
+                    "limitAmount": 20,
+                    "type": "simple",
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "userId": {
+                          "$eq": 1
+                        }
+                      },
+                      "direction": "forward"
+                    }
+                  }
+                },
+                "rejectedPlans": []
+              },
+              "executionStats": {
+                "executionSuccess": true,
+                "nReturned": 20,
+                "executionTimeMillis": 12342,
+                "totalKeysExamined": 0,
+                "totalDocsExamined": 32000204,
+                "executionStages": {
+                  "isCached": false,
+                  "stage": "PROJECTION_SIMPLE",
+                  "nReturned": 20,
+                  "executionTimeMillisEstimate": 11934,
+                  "works": 32000226,
+                  "advanced": 20,
+                  "needTime": 32000205,
+                  "needYield": 0,
+                  "saveState": 629,
+                  "restoreState": 629,
+                  "isEOF": 1,
+                  "transformBy": {
+                    "movieId": 1,
+                    "rating": 1,
+                    "timestamp": 1,
+                    "_id": 0
+                  },
+                  "inputStage": {
+                    "stage": "SORT",
+                    "nReturned": 20,
+                    "executionTimeMillisEstimate": 11502,
+                    "works": 32000226,
+                    "advanced": 20,
+                    "needTime": 32000205,
+                    "needYield": 0,
+                    "saveState": 629,
+                    "restoreState": 629,
+                    "isEOF": 1,
+                    "sortPattern": {
+                      "timestamp": -1,
+                      "movieId": 1
+                    },
+                    "memLimit": 104857600,
+                    "limitAmount": 20,
+                    "type": "simple",
+                    "totalDataSizeSorted": 3720,
+                    "usedDisk": false,
+                    "spills": 0,
+                    "spilledDataStorageSize": 0,
+                    "inputStage": {
+                      "stage": "COLLSCAN",
+                      "filter": {
+                        "userId": {
+                          "$eq": 1
+                        }
+                      },
+                      "nReturned": 141,
+                      "executionTimeMillisEstimate": 10998,
+                      "works": 32000205,
+                      "advanced": 141,
+                      "needTime": 32000063,
+                      "needYield": 0,
+                      "saveState": 629,
+                      "restoreState": 629,
+                      "isEOF": 1,
+                      "direction": "forward",
+                      "docsExamined": 32000204
+                    }
+                  }
+                }
+              }
+            },
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 12308
+          },
+          {
+            "$lookup": {
+              "from": "movies",
+              "as": "movie",
+              "localField": "movieId",
+              "foreignField": "_id",
+              "unwinding": {
+                "preserveNullAndEmptyArrays": false
+              }
+            },
+            "totalDocsExamined": 20,
+            "totalKeysExamined": 20,
+            "collectionScans": 0,
+            "indexesUsed": [
+              "_id_"
+            ],
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 12342
+          },
+          {
+            "$project": {
+              "movieId": true,
+              "rating": true,
+              "ratedAt": "$timestamp",
+              "title": "$movie.title",
+              "year": "$movie.year",
+              "genres": "$movie.genres",
+              "avgRating": "$movie.stats.avgRating",
+              "ratingCount": "$movie.stats.ratingCount",
+              "_id": false
+            },
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 12342
+          }
+        ],
+        "queryShapeHash": "B8EF20014D8DD0D0109296F8DBFBA60720688E8C314037F49F07904D4C8E4DA2",
+        "serverInfo": {
+          "host": "0261ae100127",
+          "port": 27017,
+          "version": "8.0.38",
+          "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "trySbeRestricted",
+          "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+        },
+        "command": {
+          "aggregate": "ratings",
+          "pipeline": [
+            {
+              "$match": {
+                "userId": 1
+              }
+            },
+            {
+              "$sort": {
+                "timestamp": -1,
+                "movieId": 1
+              }
+            },
+            {
+              "$skip": 0
+            },
+            {
+              "$limit": 20
+            },
+            {
+              "$lookup": {
+                "from": "movies",
+                "localField": "movieId",
+                "foreignField": "_id",
+                "as": "movie"
+              }
+            },
+            {
+              "$unwind": "$movie"
+            },
+            {
+              "$project": {
+                "_id": 0,
+                "movieId": 1,
+                "rating": 1,
+                "ratedAt": "$timestamp",
+                "title": "$movie.title",
+                "year": "$movie.year",
+                "genres": "$movie.genres",
+                "avgRating": "$movie.stats.avgRating",
+                "ratingCount": "$movie.stats.ratingCount"
+              }
+            }
+          ],
+          "cursor": {},
+          "$db": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39"
+        },
+        "ok": 1.0
+      },
+      "after": {
+        "explainVersion": "1",
+        "stages": [
+          {
+            "$cursor": {
+              "queryPlanner": {
+                "namespace": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39.ratings",
+                "parsedQuery": {
+                  "userId": {
+                    "$eq": 1
+                  }
+                },
+                "indexFilterSet": false,
+                "queryHash": "35578BD3",
+                "planCacheShapeHash": "35578BD3",
+                "planCacheKey": "1BA38C5B",
+                "optimizationTimeMillis": 0,
+                "maxIndexedOrSolutionsReached": false,
+                "maxIndexedAndSolutionsReached": false,
+                "maxScansToExplodeReached": false,
+                "prunedSimilarIndexes": false,
+                "winningPlan": {
+                  "isCached": false,
+                  "stage": "PROJECTION_SIMPLE",
+                  "transformBy": {
+                    "movieId": 1,
+                    "rating": 1,
+                    "timestamp": 1,
+                    "_id": 0
+                  },
+                  "inputStage": {
+                    "stage": "SORT",
+                    "sortPattern": {
+                      "timestamp": -1,
+                      "movieId": 1
+                    },
+                    "memLimit": 104857600,
+                    "limitAmount": 20,
+                    "type": "simple",
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "keyPattern": {
+                          "userId": 1,
+                          "movieId": 1
+                        },
+                        "indexName": "user_movie_unique",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "userId": [],
+                          "movieId": []
+                        },
+                        "isUnique": true,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "userId": [
+                            "[1, 1]"
+                          ],
+                          "movieId": [
+                            "[MinKey, MaxKey]"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "rejectedPlans": []
+              },
+              "executionStats": {
+                "executionSuccess": true,
+                "nReturned": 20,
+                "executionTimeMillis": 2,
+                "totalKeysExamined": 141,
+                "totalDocsExamined": 141,
+                "executionStages": {
+                  "isCached": false,
+                  "stage": "PROJECTION_SIMPLE",
+                  "nReturned": 20,
+                  "executionTimeMillisEstimate": 0,
+                  "works": 163,
+                  "advanced": 20,
+                  "needTime": 142,
+                  "needYield": 0,
+                  "saveState": 1,
+                  "restoreState": 1,
+                  "isEOF": 1,
+                  "transformBy": {
+                    "movieId": 1,
+                    "rating": 1,
+                    "timestamp": 1,
+                    "_id": 0
+                  },
+                  "inputStage": {
+                    "stage": "SORT",
+                    "nReturned": 20,
+                    "executionTimeMillisEstimate": 0,
+                    "works": 163,
+                    "advanced": 20,
+                    "needTime": 142,
+                    "needYield": 0,
+                    "saveState": 1,
+                    "restoreState": 1,
+                    "isEOF": 1,
+                    "sortPattern": {
+                      "timestamp": -1,
+                      "movieId": 1
+                    },
+                    "memLimit": 104857600,
+                    "limitAmount": 20,
+                    "type": "simple",
+                    "totalDataSizeSorted": 3720,
+                    "usedDisk": false,
+                    "spills": 0,
+                    "spilledDataStorageSize": 0,
+                    "inputStage": {
+                      "stage": "FETCH",
+                      "nReturned": 141,
+                      "executionTimeMillisEstimate": 0,
+                      "works": 142,
+                      "advanced": 141,
+                      "needTime": 0,
+                      "needYield": 0,
+                      "saveState": 1,
+                      "restoreState": 1,
+                      "isEOF": 1,
+                      "docsExamined": 141,
+                      "alreadyHasObj": 0,
+                      "inputStage": {
+                        "stage": "IXSCAN",
+                        "nReturned": 141,
+                        "executionTimeMillisEstimate": 0,
+                        "works": 142,
+                        "advanced": 141,
+                        "needTime": 0,
+                        "needYield": 0,
+                        "saveState": 1,
+                        "restoreState": 1,
+                        "isEOF": 1,
+                        "keyPattern": {
+                          "userId": 1,
+                          "movieId": 1
+                        },
+                        "indexName": "user_movie_unique",
+                        "isMultiKey": false,
+                        "multiKeyPaths": {
+                          "userId": [],
+                          "movieId": []
+                        },
+                        "isUnique": true,
+                        "isSparse": false,
+                        "isPartial": false,
+                        "indexVersion": 2,
+                        "direction": "forward",
+                        "indexBounds": {
+                          "userId": [
+                            "[1, 1]"
+                          ],
+                          "movieId": [
+                            "[MinKey, MaxKey]"
+                          ]
+                        },
+                        "keysExamined": 141,
+                        "seeks": 1,
+                        "dupsTested": 0,
+                        "dupsDropped": 0
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 1
+          },
+          {
+            "$lookup": {
+              "from": "movies",
+              "as": "movie",
+              "localField": "movieId",
+              "foreignField": "_id",
+              "unwinding": {
+                "preserveNullAndEmptyArrays": false
+              }
+            },
+            "totalDocsExamined": 20,
+            "totalKeysExamined": 20,
+            "collectionScans": 0,
+            "indexesUsed": [
+              "_id_"
+            ],
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 3
+          },
+          {
+            "$project": {
+              "movieId": true,
+              "rating": true,
+              "ratedAt": "$timestamp",
+              "title": "$movie.title",
+              "year": "$movie.year",
+              "genres": "$movie.genres",
+              "avgRating": "$movie.stats.avgRating",
+              "ratingCount": "$movie.stats.ratingCount",
+              "_id": false
+            },
+            "nReturned": 20,
+            "executionTimeMillisEstimate": 3
+          }
+        ],
+        "queryShapeHash": "B8EF20014D8DD0D0109296F8DBFBA60720688E8C314037F49F07904D4C8E4DA2",
+        "serverInfo": {
+          "host": "0261ae100127",
+          "port": 27017,
+          "version": "8.0.38",
+          "gitVersion": "b2f7afe3a6838999fd375c7a7ea678189f795568"
+        },
+        "serverParameters": {
+          "internalQueryFacetBufferSizeBytes": 104857600,
+          "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+          "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+          "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+          "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+          "internalQueryProhibitBlockingMergeOnMongoS": 0,
+          "internalQueryMaxAddToSetBytes": 104857600,
+          "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+          "internalQueryFrameworkControl": "trySbeRestricted",
+          "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+        },
+        "command": {
+          "aggregate": "ratings",
+          "pipeline": [
+            {
+              "$match": {
+                "userId": 1
+              }
+            },
+            {
+              "$sort": {
+                "timestamp": -1,
+                "movieId": 1
+              }
+            },
+            {
+              "$skip": 0
+            },
+            {
+              "$limit": 20
+            },
+            {
+              "$lookup": {
+                "from": "movies",
+                "localField": "movieId",
+                "foreignField": "_id",
+                "as": "movie"
+              }
+            },
+            {
+              "$unwind": "$movie"
+            },
+            {
+              "$project": {
+                "_id": 0,
+                "movieId": 1,
+                "rating": 1,
+                "ratedAt": "$timestamp",
+                "title": "$movie.title",
+                "year": "$movie.year",
+                "genres": "$movie.genres",
+                "avgRating": "$movie.stats.avgRating",
+                "ratingCount": "$movie.stats.ratingCount"
+              }
+            }
+          ],
+          "cursor": {},
+          "$db": "movienight_index_study_5dfdcc3bd60d4f89a0a00c0bbd876f39"
+        },
+        "ok": 1.0
+      }
+    }
+  ]
+}

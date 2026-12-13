@@ -1,0 +1,25 @@
+# Core package versions were last exported from uv.lock. The dashboard runtime
+# dependencies are listed below; regenerate this file and uv.lock when PyPI is
+# reachable so their transitive dependency versions are pinned as well.
+dnspython==2.9.2
+    # via pymongo
+numpy==2.5.5
+    # via
+    #   movienight
+    #   pandas
+pandas==3.1.1
+    # via movienight
+py4j==0.10.9.9
+    # via pyspark
+pymongo==4.20.1
+    # via movienight
+pyspark==4.3.0
+    # via movienight
+python-dateutil==4.0.0
+    # via pandas
+tzdata==2026.6
+    # via
+    #   pandas
+    #   python-dateutil
+plotly>=6.0.0
+streamlit>=1.40.0
